@@ -134,7 +134,7 @@ function positionPlanes(message) {
     const callsign = document.createElement("p");
     callsign.style = "font-size: " + 10 / (zoom *0.7) + "px;";
 
-    flp = flightplans.find(fp => fp.robloxName === plane.playerName);
+    flp = flightplans.findLast(fp => fp.robloxName === plane.playerName);
 
     if (flp) {
       callsign.textContent = flp.callsign;

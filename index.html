@@ -25,7 +25,7 @@
             <p onclick="toggleSettings();" style="margin-left: 7%;">Settings</p>
             <p style="font-family: monospace; font-weight: normal; margin-left: 1%;" id="wind">000/00</p>
 
-            <div id="settings_menu" style="display:none;";>
+            <div id="settings_menu" style="display:none;">
                 <h3>Settings</h3>
                 <label for="controllersPosition">Controllers display position: </label>
                 <select name="" id="controllersPosition" onchange="changeDisplayPosition();">
@@ -79,7 +79,7 @@
                 <p id="display_position">IRFD_TWR</p>
                 <br>
                 <select name="station" id="station" style="margin-top: 0;" onchange="selectStation();">
-                    <option value="TWR">TWR</option>
+                    <option value="TWR" default>TWR</option>
                     <option value="GND" id="GND_station">GND</option>
                 </select>
             </div>

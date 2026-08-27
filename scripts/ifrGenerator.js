@@ -33,7 +33,7 @@ function generateSquawk() {
 
 function generateIFR() {
     try {
-    const flp = flightplans.find(fp => fp.callsign === selectedAcft);
+    const flp = flightplans.findLast(fp => fp.callsign === selectedAcft);
     const variables = {
         callsign: selectedAcft,
         route: flp.route,

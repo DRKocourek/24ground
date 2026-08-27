@@ -15,7 +15,7 @@ let error_sound = new Audio("sfx/error.wav");
 
 async function displayFlightplan() {
     try {
-        const flp = flightplans.find(fp => fp.callsign === selectedAcft);
+        const flp = flightplans.findLast(fp => fp.callsign === selectedAcft);
         acft_type_text.textContent = flp.aircraft;
         dep_apt_text.textContent = flp.departing;
         arr_apt_text.textContent = flp.arriving;
@@ -23,6 +23,7 @@ async function displayFlightplan() {
         flightrules_text.textContent = flp.flightrules;
         route_text.textContent = flp.route;
     } catch(err) {
+        IFRslot.textContent = "Flightplan not found for this aircraft!";
         acft_type_text.textContent = "???";
         dep_apt_text.textContent = "XXXX";
         arr_apt_text.textContent = "XXXX";
