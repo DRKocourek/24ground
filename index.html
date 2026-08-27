@@ -9,17 +9,21 @@
         <link rel="shortcut icon" href="other/logo.svg" type="image/x-icon">
     </head>
     <body>
-
+      <!--  <div id="loadingscreen">
+            <p>100%</p>
+        </div>
+        -->
         <div id="app">
         <div id="top_bar">
             <p onclick="toggleIFRmenu();">IFR Clearance</p>
 
-            <p onclick="toggleStationMenu();" style="margin-left: 23%;">Select station</p>
+            <p onclick="toggleStationMenu();" style="margin-left: 23%;" id="station_display">Select station (IRFD_TWR)</p>
             
-            <p onclick="toggleFlpMenu();" style="margin-left: 8%;">Flight plan</p>
+            <p onclick="toggleFlpMenu();" style="margin-left: 3%;">Flight plan</p>
             <p onclick="toggleATISMenu();" style="margin-left: 25%;" id="atis_title">ATIS Editor</p>
 
-            <p onclick="toggleSettings();" style="margin-left: 12%;">Settings</p>
+            <p onclick="toggleSettings();" style="margin-left: 7%;">Settings</p>
+            <p style="font-family: monospace; font-weight: normal; margin-left: 1%;" id="wind">000/00</p>
 
             <div id="settings_menu" style="display:none;";>
                 <h3>Settings</h3>
@@ -37,8 +41,16 @@
                     <br>
                 </div>
                 <br>
-                <i style="font-weight: lighter;">Available template variables: {callsign} - (user inputted) callsign, {atis} - ATIS information letter, {arriving} - arrival airport, {departing} - departure airport, {route} - route, {initial} - initial altitude, {cruising} - cruising altitude, {minutes} - minutes (default 3), {squawk} - randomly generated squawk</i>
-
+            <i style="font-weight: lighter;">Available template variables: {callsign} - (user inputted) callsign, {atis} - ATIS information letter, {arriving} - arrival airport, {departing} - departure airport, {route} - route, {initial} - initial altitude, {cruising} - cruising altitude, {minutes} - minutes (default 3), {squawk} - randomly generated squawk, {qnh} - QNH (from latest ATIS)</i>
+            <br>
+            <div>
+                <label for="callsign_color">Callsign color:</label>
+                <select name="" id="callsign_color" onchange="updateColor();">
+                    <option value="default">Default magenta</option>
+                    <option value="white">Old white</option>
+                    <option value="yellow">Dusky yellow</option>
+                </select>
+            </div>
             </div>
             <div id="IFR_menu" style="display: none;">
                 <p id="ifr_callsign" class="IFR_text">Select aircraft first!</p>
@@ -126,10 +138,10 @@
 
             <div id="map">
                 <img src="other/map.svg" alt="" id="background">
-                <img src="charts/ITKO.png" alt=""id="ITKO">
-                <img src="charts/ILAR.png" alt="" id="ILAR">
+                <img src="charts/ITKO.svg" alt=""id="ITKO">
+                <img src="charts/ILAR.svg" alt="" id="ILAR">
                 <img src="charts/IRFD.svg   " alt="" id="IRFD">
-                <img src="charts/IPPH.png" alt="" id="IPPH">
+                <img src="charts/IPPH.svg" alt="" id="IPPH" width="1587px" height="2245px">
                 <img src="charts/IKFL.svg" alt="" id="IKFL">
 
             </div>
@@ -155,7 +167,7 @@
         <a href="https://discord.gg/UDffxdEfBZ">Discord</a> | 
         <a href="https://24ground.drkocourek.stream/cookie_policy">Cookie policy</a> | 
         <a href="https://status.drkocourek.stream/">Status</a> | 
-        <p style="display: inline;">v0.2.2 open beta</p>
+        <p style="display: inline;">v0.2.3 open beta</p>
     </footer>
     <div id="cookie_Banner" style="display:none;">
         <h3>Just a heads up!</h3>

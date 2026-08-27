@@ -5,8 +5,7 @@ let controller_change;
 let airport_change = true;
 async function setupGeneralWS() {
   await serverPromise;
-    flp_ws = new WebSocket(server_url + "/api/general");
-
+  flp_ws = new WebSocket(server_url + "/api/general");
 
     flp_ws.onopen = () => {
       console.log("General WebSocket open");
@@ -26,7 +25,7 @@ async function setupGeneralWS() {
     flp_ws.onclose = () => {
       console.log("General websocket closed, reconnecting in 3 seconds...");
       setTimeout( () => {
-        ws = new WebSocket(server_url.replace(/^https?:\/\//, "wss://") + "/api/acft-data"),
+        ws = new WebSocket(server_url.replace(/^https?:\/\//, "wss://") + "/api/general"),
         3000
       });
     }

@@ -18,8 +18,18 @@ let incorrect_FL  = false;
 let need_odd_alt = false;
 let template;
 
+const wind_text = document.getElementById("wind");
 
 template = localStorage.getItem("IFR_format");        
+
+function generateSquawk() {
+    let gn_squawk = "";
+    gn_squawk += String(Math.floor(Math.random() * 7));
+    gn_squawk += String(Math.floor(Math.random() * 8));
+    gn_squawk += String(Math.floor(Math.random() * 8));
+    gn_squawk += String(Math.floor(Math.random() * 8));
+    return gn_squawk
+}
 
 function generateIFR() {
     try {
@@ -33,8 +43,9 @@ function generateIFR() {
         minutes: 3,
         runway: rnw_select.value, 
         atis: atis.find(info => info.airport === airport.value).letter,
-        squawk: Math.floor(Math.random() * (6999 - 3000) + 3000),
+        squawk: generateSquawk(),
         initial: Number(initial_climb.value) * 100,
+        qnh: qnh,
     };
     no_flp = false;
 

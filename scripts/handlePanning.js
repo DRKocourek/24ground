@@ -30,20 +30,20 @@ document.addEventListener("mousemove", e => {
   const dx = e.clientX - startX;
   const dy = e.clientY - startY;
 
-  planes.style.transform = `translate(${panX + dx}px, ${panY + dy}px)`;
+  planes.style.transform = `translate(${panX + (dx / zoom)}px, ${panY + (dy / zoom)}px)`;
 });
 
 document.addEventListener("mouseleave", () => {
   if (!isPanning) return;
-  panX += event.clientX - startX;
-  panY += event.clientY - startY;
+  panX += (event.clientX - startX) / zoom;
+  panY += (event.clientY - startY) / zoom;
   isPanning = false;
 });
 
 document.addEventListener("mouseup", e => {
   if (e.button !== 2) return;
 
-  panX += e.clientX - startX;
-  panY += e.clientY - startY;
+  panX += (e.clientX - startX) / zoom;
+  panY += (e.clientY - startY) / zoom;
   isPanning = false;
 });

@@ -9,11 +9,14 @@ function selectAcft(acft) {
     displayFlightplan();
     ifrCallsign.textContent = selectedAcft;
     flpCallsign.textContent = selectedAcft;
-    let selectedElement = document.getElementsByClassName(acft)[1];
-    if (!selectedElement) return;
-    if (previousElement) {
-        previousElement.setAttribute("id", "");
+    let callsigns = document.getElementsByClassName("callsign");
+    let selectedElement;
+    for (let i = 0; i < callsigns.length; i++) {
+        if(callsigns[i].textContent === selectedAcft) {
+            selectedElement = callsigns[i];
+            break;
+        }
     }
-    previousElement = selectedElement;  
-    selectedElement.setAttribute("id", "selected");
+    selectedElement.setAttribute("id", "selected" + color);
+    previousElement = selectedElement;
 }

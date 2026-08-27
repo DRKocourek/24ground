@@ -23,10 +23,17 @@ async function displayFlightplan() {
         flightrules_text.textContent = flp.flightrules;
         route_text.textContent = flp.route;
     } catch(err) {
+        acft_type_text.textContent = "???";
+        dep_apt_text.textContent = "XXXX";
+        arr_apt_text.textContent = "XXXX";
+        cruising_text.textContent = "FLX";
+        flightrules_text.textContent = "XFR";
+        route_text.textContent = "N/A";
         error_sound.play();
         flightplan_error.style="";
         await sleep(6000);
         flightplan_error.style="display: none;";
+
     }
 }
 

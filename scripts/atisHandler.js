@@ -12,6 +12,8 @@ let atis_notification_text = document.getElementById("atis_notification_text");
 let dep_runways = [];
 let arr_runways = [];
 
+let qnh = 0;
+
 let atis_letter = "A";
 
 
@@ -29,6 +31,10 @@ async function atisHandler() {
     for(let i = 0; i < atis.length; i++) {
         if (atis[i].airport === airport.value) {
             atis_letter = atis[i].letter;
+            qnh = atis[i].content.match(/\bQ(\d{4})\b/)?.[1];
+            if (qnh === undefined) {
+                qnh = atis[i].content.match(/\bQ(\d{3})\b/)?.[1];
+            }
             if(station.value === "GND") {
                 atis_title.textContent = "ATIS Viewer";
                 atis_text_gnd.textContent = atis[i].content;
@@ -40,12 +46,15 @@ async function atisHandler() {
 
             }
                 if (previousATIS != atis[i].content) {
-                    atis_notification.currentTime = 0;
-                    await atis_notification.play();
+                    if(previousATIS != undefined) {
+                        atis_notification.currentTime = 0;  
+                        await atis_notification.play();
+                        atis_notification_text.style="";
+                        await sleep(6000);
+                        atis_notification_text.style="display: none;";
+                    }
                     previousATIS = atis[i].content;
-                    atis_notification_text.style="";
-                    await sleep(6000);
-                    atis_notification_text.style="display: none;";
+
                 }
             break;
         }

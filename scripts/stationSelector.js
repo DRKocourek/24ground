@@ -6,6 +6,7 @@ let station = document.getElementById("station");
 let display_station = document.getElementById("display_position");
 let GND = document.getElementById("GND_station");
 let rnw_select = document.getElementById("rnw_select");
+let station_display = document.getElementById("station_display");
 airport.value = "IRFD";
 async function selectStation() {
     fetchControllers();
@@ -19,6 +20,7 @@ async function selectStation() {
         station.value = "TWR";
     }
     display_station.textContent = airport.value + "_" + station.value;
+    station_display.textContent = "Select station (" + airport.value + "_" +  station.value + ")";
 
     rnw_select.innerHTML = '';
     const str = atis.find(info => info.airport === airport.value).lines[1];

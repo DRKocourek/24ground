@@ -24,7 +24,7 @@ const acft_to_icon = [
     //generic icon for 757
     {icao: "BOEING 757 CARGO", icon: "a3.svg", width: 9},
     {icao: "BOEING 757", icon: "a3.svg", width: 9},
-    {icao: "BOEING 767 CARGO", icon: "b767.svg"},
+    {icao: "BOEING 767 CARGO", icon: "b767.svg", width: 9},
     {icao: "BOEING 767", icon: "b767.svg", width: 9},
     {icao: "BOEING 777 CARGO", icon: "b777.svg", width: 12},
     {icao: "BOEING 777", icon: "b777.svg", width: 12},
@@ -40,6 +40,7 @@ const acft_to_icon = [
     //cessnas
     {icao: "CESSNA 172", icon: "cessna.svg", width: 4},
     {icao: "CESSNA 172 STUDENT", icon: "cessna.svg", width: 4},
+    {icao: "CESSNA 182", icon: "cessna.svg", width: 4},
     {icao: "CESSNA 402", icon: "cessna.svg", width: 4}, 
     {icao: "CESSNA CARAVAN CARGO", icon: "cessna.svg", width: 5},
     {icao: "CESSNA CARAVAN", icon: "cessna.svg", width: 5}, 
@@ -133,7 +134,7 @@ function getWidthByICAO(rcv_icao) {
     let iconAvailable = acft_to_icon.find(icon => icon.icao === rcv_icao.toUpperCase());
     if(iconAvailable === undefined || iconAvailable.width === undefined) {
         //console.log(rcv_icao);
-        return 12;
+        return 6;
     } else {
         return iconAvailable.width;
     }
