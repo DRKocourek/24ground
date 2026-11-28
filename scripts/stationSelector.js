@@ -36,7 +36,7 @@ async function selectStation() {
         rnw_select.appendChild(option);
     }
     rnw_select.value = getPrefferedRNW();
-        if(atis_hidden) {
+    if(!atis_hidden) {
         if(station.value === "GND") {
             atis_menu_gnd.style = "";
         } else {

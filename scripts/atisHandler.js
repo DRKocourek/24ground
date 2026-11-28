@@ -25,9 +25,8 @@ arr_rnw_input.addEventListener("input", updateATIS);
 let atis_notification = new Audio("sfx/atis_notification.wav");
 
 async function atisHandler() {
-    atis_menu.style= "display: none";
-    atis_menu_gnd.style= "display: none";
-    atis_hidden = true;
+        atis_menu.style= "display: none";
+        atis_menu_gnd.style= "display: none";
     for(let i = 0; i < atis.length; i++) {
         if (atis[i].airport === airport.value) {
             atis_letter = atis[i].letter;
