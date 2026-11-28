@@ -9,10 +9,6 @@
         <link rel="shortcut icon" href="other/logo.svg" type="image/x-icon">
     </head>
     <body>
-      <!--  <div id="loadingscreen">
-            <p>100%</p>
-        </div>
-        -->
         <div id="app">
         <div id="top_bar">
             <p onclick="toggleIFRmenu();">IFR Clearance</p>
@@ -46,7 +42,7 @@
             <div>
                 <label for="callsign_color">Callsign color:</label>
                 <select name="" id="callsign_color" onchange="updateColor();">
-                    <option value="default">Default magenta</option>
+                    <option value="default">Default rose</option>
                     <option value="white">Old white</option>
                     <option value="yellow">Dusky yellow</option>
                 </select>
@@ -101,6 +97,7 @@
                 <p id="atis_display" class="ATIS_text" style="font-size: 15px;">ATIS will appear here</p>
                 <label for="dep_runways"> Dep rnws(separate by spaces)</label>
                 <input type="text" id="dep_runways" class="runways">
+                <br>
                 <label for="arr_runways"> Arr rnws(separate by spaces)</label>
                 <input type="text" id="arr_runways" class="runways">
                 <br>
@@ -137,7 +134,7 @@
         <div id="main">
 
             <div id="map">
-                <img src="other/map.svg" alt="" id="background">
+                <img src="other/map_new.svg" alt="" id="background">
                 <img src="charts/ITKO.svg" alt=""id="ITKO">
                 <img src="charts/ILAR.svg" alt="" id="ILAR">
                 <img src="charts/IRFD.svg   " alt="" id="IRFD">

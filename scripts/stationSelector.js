@@ -36,6 +36,19 @@ async function selectStation() {
         rnw_select.appendChild(option);
     }
     rnw_select.value = getPrefferedRNW();
+        if(atis_hidden) {
+        if(station.value === "GND") {
+            atis_menu_gnd.style = "";
+        } else {
+            atis_menu.style = "";
+        }
+    } else {
+        if(station.value === "GND") {
+            atis_menu_gnd.style = "display: none;";
+        } else {
+            atis_menu.style = "display: none;";
+        }
+    }
 }
 function toggleStationMenu() {
     if(selectionToggle) {
