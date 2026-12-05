@@ -25,9 +25,11 @@ async function setupGeneralWS() {
     flp_ws.onclose = () => {
       console.log("General websocket closed, reconnecting in 3 seconds...");
       setTimeout( () => {
-        ws = new WebSocket(server_url.replace(/^https?:\/\//, "wss://") + "/api/general"),
-        3000
-      });
+        try {
+          console.log("attempting reconnect general...");
+          setupGeneralWS();
+        } catch (err){}
+      }, 3000);
     }
 
 

@@ -1,8 +1,8 @@
 const icon_path = "/acft/"
 const acft_to_icon = [
     //airbus lineup
-    {icao: "AIRBUS A220", icon: "a320.svg", width: 8},
-    {icao: "AIRBUS A320", icon: "a320.svg", width: 8},
+    {icao: "AIRBUS A220", icon: "a320.svg", width: 7},
+    {icao: "AIRBUS A320", icon: "a320.svg", width: 7},
     {icao: "AIRBUS A330", icon: "a330.svg", width: 11},
     {icao: "AIRBUS A330 CARGO", icon: "a330.svg", width: 11},
     {icao: "A330 MRTT", icon: "a330.svg", width: 11},

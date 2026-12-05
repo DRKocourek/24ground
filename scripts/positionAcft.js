@@ -18,9 +18,13 @@ async function setup() {
     ws.onclose = () => {
       console.log("Acft data websocket closed, reconnecting in 3 seconds...");
       setTimeout( () => {   
-        ws = new WebSocket(server_url.replace(/^https?:\/\//, "wss://") + "/api/acft-data"),
-        3000
-      });
+        try{
+          console.log("attempting reconnect flightdata...")
+          setup();
+        } catch(err) {
+          console.error(err);
+        }
+      }, 3000);
     }
 
 
@@ -67,14 +71,9 @@ function deleteInactive(message) {
     }
     allAcft.push(aircraft);
   }
-  for(aircraft of previousCallsign) {
-    if(!allAcft.includes(aircraft)){
-      const elements = document.getElementsByClassName(aircraft);
-      if (elements.length > 1) {
-        elements[0].remove();
-        elements[0].remove();
-
-      }
+  for (const aircraft of previousCallsign) {
+    if (!allAcft.includes(aircraft)) {
+      document.querySelectorAll(`.${CSS.escape(aircraft)}`).forEach(el => el.remove());
     }
   }
   previousCallsign = allAcft;
@@ -104,9 +103,12 @@ function positionPlanes(message) {
     wind_text.textContent = plane.wind;
     //safely delete the non updated aircraft
     try {
-    let delete_previous = document.getElementsByClassName(planeId)[0].remove();
-    delete_previous = document.getElementsByClassName(planeId)[0].remove();  
-  } catch(err) {}
+        document.querySelectorAll("#planes [data-id]").forEach(el => {
+          if (el.dataset.id === planeId) el.remove();
+          });
+    } catch(err) {
+      console.error(err);
+    }
   //create and place the elements onto the map
     let coordinates = worldToMap(plane.position.x, plane.position.y);
     const img = document.createElement('img');
@@ -114,35 +116,54 @@ function positionPlanes(message) {
     img.width = acft_width;
     img.style.position = "absolute";
     if (acft_width <= 6) {
-      img.style.top= `${coordinates.y + (20 -acft_width)*0.4}px`;
-      img.style.left = `${coordinates.x + (20-acft_width)*.75}px`;
+      img.style.top= `${coordinates.y + (acft_width)}px`;
+      img.style.left = `${coordinates.x + (acft_width*1.6)}px`;
     } else if(acft_width <= 8) {
-      img.style.top= `${coordinates.y + (20 -acft_width)*0.4}px`;
-      img.style.left = `${coordinates.x + (20-acft_width)*.7}px`;
+      img.style.top= `${coordinates.y + (acft_width)*0.7}px`;
+      img.style.left = `${coordinates.x + (acft_width)}px`;
     } else if(acft_width <= 10) {
-      img.style.top= `${coordinates.y + (20 -acft_width)*0.4}px`;
-      img.style.left = `${coordinates.x + (20-acft_width)*.7}px`;
+      img.style.top= `${coordinates.y + (acft_width)*0.4}px`;
+      img.style.left = `${coordinates.x + (acft_width)*.5}px`;
     } else {
-      img.style.top= `${coordinates.y + (20 -acft_width)*.3}px`;
-      img.style.left = `${coordinates.x + (20-acft_width)}px`;
+      img.style.top= `${coordinates.y + (20 -acft_width)*.5}px`;
+      img.style.left = `${coordinates.x + (20-acft_width)*0.9}px`;
     }
 
     img.style.transform = `rotate(${plane.heading}deg)`;
-    img.style.filter = "filter: brightness(0) saturate(100%) invert(99%) sepia(39%) saturate(0%) hue-rotate(233deg) brightness(115%) contrast(100%);";
+    img.style.filter = "filter: brightness(0) saturate(100%) invert(99%) sepia(39%) saturate(0%) hue-rotate(233deg) contrast(100%);";
     img.setAttribute("class", planeId + " aircraft");
+    img.setAttribute("draggable", "false");
     img.dataset.id = planeId;
     const callsign = document.createElement("p");
-    callsign.style = "font-size: " + 10 / (zoom *0.7) + "px;";
-
     flp = flightplans.findLast(fp => fp.robloxName === plane.playerName);
+
+    const aircraft_info = document.createElement("p");
+
+    if(c_size === "default") {
+      callsign.style = "font-size: " + 12 / (zoom *0.85) + "px;";
+      aircraft_info.style = "font-size: " + 10 / (zoom) + "px;";
+    } else if(c_size === "small") {
+      callsign.style = "font-size: " + 9 / (zoom *0.85) + "px;";
+      aircraft_info.style = "font-size: " + 7 / (zoom) + "px;";
+    } else if(c_size === "x_small") {
+      callsign.style = "font-size: " + 8 / (zoom *0.85) + "px;";
+      aircraft_info.style = "font-size: " + 6 / (zoom) + "px;";
+    } else {
+      callsign.style = "font-size: " + 14 / (zoom *0.85) + "px;";
+      aircraft_info.style = "font-size: " + 12 / (zoom) + "px;";
+    }
+    aircraft_info.setAttribute("class", planeId + " acft_info");
+
 
     if (flp) {
       callsign.textContent = flp.callsign;
       callsign.setAttribute("onclick", "selectAcft('" + flp.callsign + "');");
+      img.setAttribute("onclick", "selectAcft('" + flp.callsign + "');");
 
     } else {
       callsign.textContent = planeId;
       callsign.setAttribute("onclick", 'selectAcft("' + planeId + '");');
+      img.setAttribute("onclick", 'selectAcft("' + planeId + '");');
     }
     if (callsign.textContent === selectedAcft) {
       callsign.setAttribute("id", "selected" + color);
@@ -150,26 +171,54 @@ function positionPlanes(message) {
     if(plane.isEmergencyOccuring) {
       callsign.style.color = "red";
       if(!emergencies.includes(planeId)) {
-        emergencies += planeId
+        emergencies.push(planeId);
         emergency_sfx = new Audio("sfx/emergency_alert.wav");
         emergency_sfx.play();
       }
     }
-  
+
     callsign.style.position = "absolute";
-    callsign.style.top = `${coordinates.y + (30 / zoom)}px`;
-    callsign.style.left = `${coordinates.x + (30 / zoom)}px`;
-    if(zoom <= 1) {
-      callsign.style.top = `${coordinates.y}px`;
-      callsign.style.left = `${coordinates.x}px`;
+    
+    if (!plane.isOnGround) {
+      let plane_alt;
+      if(plane.altitude <= 100) {
+        plane_alt = plane.altitude;
+      } else if (plane.altitude <= 1500){
+        plane_alt = Math.round(plane.altitude / 10)*10;
+      } else {
+        plane_alt = Math.round(plane.altitude / 100)*100;
+
+      }
+        aircraft_info.textContent = `${plane.speed}kts   ${plane_alt}'   ${plane.heading}`;
     }
+
+    
+    if (zoom >= 1.5) {
+      callsign.style.top = `${coordinates.y + (5)}px`;
+      callsign.style.left = `${coordinates.x + (15)}px`;
+      aircraft_info.style.top = `${coordinates.y + (10/zoom*0.8)}px`;
+      aircraft_info.style.left = `${coordinates.x + (15)}px`;
+    } else{
+      callsign.style.top = `${coordinates.y + (3 / zoom)}px`;
+      callsign.style.left = `${coordinates.x + (3 / zoom)}px`;
+      aircraft_info.style.top = `${coordinates.y + (10 / zoom*1.5) + 10}px`;
+      aircraft_info.style.left = `${coordinates.x + (3 / zoom)}px`;
+    }
+    
+
     callsign.setAttribute("class", planeId + " callsign" + color);
+    aircraft_info.setAttribute("class", planeId + " acft_info");
 
     img.src = getIconByICAO(plane.aircraftType);
+
+    img.dataset.id = planeId;
+    callsign.dataset.id = planeId;
+    aircraft_info.dataset.id = planeId; 
 
     let planediv = document.getElementById("planes");
     planediv.appendChild(img);
     planediv.appendChild(callsign);
+    planediv.appendChild(aircraft_info);
   }
   //after finished positioning aircraft align the aircraft more precisely
   //moveAcft();

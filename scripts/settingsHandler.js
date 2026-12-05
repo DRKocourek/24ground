@@ -1,9 +1,12 @@
 let settings_menu = document.getElementById("settings_menu");
 let settings_hidden = true;
 const ifr_field = document.getElementById("IFR_format");
-const callsign_color_field = document.getElementById("callsign_color")
+const callsign_color_field = document.getElementById("callsign_color");
+const callsign_size_field = document.getElementById("callsign_size")
+
 
 let color = "";
+let c_size = "default";
 
 function toggleSettings() {
     if(settings_hidden) {
@@ -29,8 +32,12 @@ function updateIFR() {
 if(localStorage.getItem("callsign_color") === null) {
     localStorage.setItem("callsign_color", "default");
 }
+if(localStorage.getItem("callsign_size") === null) {
+    localStorage.setItem("callsign_size", "default");
+}
 
 callsign_color_field.value = localStorage.getItem("callsign_color");
+callsign_size_field.value = localStorage.getItem("callsign_size");
 
 
 updateColor();
@@ -45,5 +52,19 @@ function updateColor() {
     } else {
         color = "_yellow";
         localStorage.setItem("callsign_color", "yellow");
+    }
+}
+function updateSize() {
+    if(callsign_size_field.value === "default") {
+        c_size = "default";
+        localStorage.setItem("callsign_size", "default");
+    } else if(callsign_size_field.value === "small") {
+        c_size = "small";
+        localStorage.setItem("callsign_size", "small");
+    }else if(callsign_size_field.value === "big") {
+        c_size = "big";
+    } else {
+        c_size = "x_small";
+        localStorage.setItem("callsign_size", "x_small");
     }
 }

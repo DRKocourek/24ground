@@ -46,6 +46,15 @@
                     <option value="white">Old white</option>
                     <option value="yellow">Dusky yellow</option>
                 </select>
+                <br>
+                <br>
+                <label for="callsign_size">Callsign color:</label>
+                <select name="" id="callsign_size" onchange="updateSize();">
+                    <option value="x_small">Tiny (xtra small)</option>
+                    <option value="small">Compact (small)</option>
+                    <option value="default">Default (medium)</option>
+                    <option value="big">Wide (big)</option>
+                </select>
             </div>
             </div>
             <div id="IFR_menu" style="display: none;">
@@ -134,12 +143,12 @@
         <div id="main">
 
             <div id="map">
-                <img src="other/map_new.svg" alt="" id="background">
-                <img src="charts/ITKO.svg" alt=""id="ITKO">
-                <img src="charts/ILAR.svg" alt="" id="ILAR">
-                <img src="charts/IRFD.svg   " alt="" id="IRFD">
-                <img src="charts/IPPH.svg" alt="" id="IPPH" width="1587px" height="2245px">
-                <img src="charts/IKFL.svg" alt="" id="IKFL">
+                <img src="other/map_new.svg" alt="" id="background" draggable="false">
+                <img src="charts/ITKO.svg" alt=""id="ITKO" draggable="false">
+                <img src="charts/ILAR.svg" alt="" id="ILAR" draggable="false">
+                <img src="charts/IRFD.svg" alt="" id="IRFD" draggable="false">
+                <img src="charts/IPPH.svg" alt="" id="IPPH" width="1587px" height="2245px" draggable="false">
+                <img src="charts/IKFL.svg" alt="" id="IKFL" draggable="false">
 
             </div>
 
@@ -164,7 +173,7 @@
         <a href="https://discord.gg/UDffxdEfBZ">Discord</a> | 
         <a href="https://24ground.drkocourek.stream/cookie_policy">Cookie policy</a> | 
         <a href="https://status.drkocourek.stream/">Status</a> | 
-        <p style="display: inline;">v0.3 open beta</p>
+        <p style="display: inline;">v0.3.1 open beta</p>
     </footer>
     <div id="cookie_Banner" style="display:none;">
         <h3>Just a heads up!</h3>
