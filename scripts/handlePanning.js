@@ -3,8 +3,8 @@ const planes = document.getElementById("main");
 let isPanning = false;
 let startX = 0;
 let startY = 0;
-let panX = 1129;
-let panY = -2028;
+let panX = 1200;
+let panY = -2100;
 
 document.addEventListener("contextmenu", e => e.preventDefault());
 

@@ -1,8 +1,10 @@
 const zoomElement = document.getElementById("zoomable");
-let zoom = 1;
+let zoom = 3;
 const ZOOM_SPEED = 0.1;
 const MIN_ZOOM = 0.1;
 const MAX_ZOOM = 15;
+
+zoomElement.style.transform = `scale(${zoom})`;
 
 document.addEventListener("wheel", function (e) {
   e.preventDefault();
@@ -15,4 +17,5 @@ document.addEventListener("wheel", function (e) {
   //console.log(zoom);
 
   zoomElement.style.transform = `scale(${zoom})`;
+  positionPlanes(last_message);
 }, { passive: false });

@@ -17,8 +17,9 @@
             
             <p onclick="toggleFlpMenu();" style="margin-left: 3%;">Flight plan</p>
             <p onclick="toggleATISMenu();" style="margin-left: 25%;" id="atis_title">ATIS Editor</p>
+            <p onclick="toggleArrivalMenu();">Arrivals</p>
 
-            <p onclick="toggleSettings();" style="margin-left: 7%;">Settings</p>
+            <p onclick="toggleSettings();" style="margin-left: 3%;">Settings</p>
             <p style="font-family: monospace; font-weight: normal; margin-left: 1%;" id="wind">000/00</p>
 
             <div id="settings_menu" style="display:none;">
@@ -128,17 +129,36 @@
             <div id="atis_menu_GND" style="display: none;">
                 <p id="atis_display_GND" class="ATIS_text" style="font-size: 15px; width:80%; left:1%; top:2%;">ATIS will appear here</p>
             </div>
+            <div id="arrivals_menu" style="display: none;">
+                <h1 style="margin-top: 2px; margin-bottom: 2px;">IRFD arr</h1>
+                <hr>
+                <div id="arr_content">
+                    <p class="arr_callsign">DLH225</p>
+                    <p class="arr_origin" style="margin-left: 60px;">IPPH</p>
+                    <p class="arr_type" style="margin-left:30px;"> A320</p>
+                    <hr>
+                    <p class="arr_callsign">DAL74WR</p>
+                    <p class="arr_origin" style="margin-left:53px;">IZOL</p>
+                    <p class="arr_type" style="margin-left:30px;"> B777</p>
+                    <hr>
+                    <p class="arr_callsign">ICELANDAIR-78P</p>
+                    <p class="arr_origin" style="margin-left:3px;">ITKO</p>
+                    <p class="arr_type" style="margin-left:30px;"> F16</p>
+                    <hr>
+                </div>
+
+            </div>
 
         </div>
         <h2 id="atis_notification_text" style="display: none;">New ATIS!</h2>
         <h2 id="flightplan_error_text" style="display: none;">No flighplan found!</h2>
-
 
         <div id="controllers">
             <p id="CTR">CTR: offline</p>
             <p id="TWR">TWR: offline</p>
             <p id="GND">GND: offline</p>
         </div>
+
         <div id="zoomable">
         <div id="main">
 
@@ -173,7 +193,7 @@
         <a href="https://discord.gg/UDffxdEfBZ">Discord</a> | 
         <a href="https://24ground.drkocourek.stream/cookie_policy">Cookie policy</a> | 
         <a href="https://status.drkocourek.stream/">Status</a> | 
-        <p style="display: inline;">v0.3.1 open beta</p>
+        <p style="display: inline;">v0.4 open beta</p>
     </footer>
     <div id="cookie_Banner" style="display:none;">
         <h3>Just a heads up!</h3>
@@ -186,6 +206,8 @@
         <script src="scripts/fetchServer.js"></script>
         <script src="scripts/bannerManager.js"></script>
         <script src="scripts/aircraftSelector.js"></script>
+        <script src="scripts/atisHandler.js"></script>
+        <script src="scripts/arrivalHandler.js"></script>
         <script src="scripts/handleGeneral.js"></script>
         <script src="scripts/acftIcon.js"></script>
         <script src="scripts/handleZoom.js"></script>
@@ -201,6 +223,6 @@
         <script src="scripts/bearingCalculator.js"></script>
         <script src="scripts/detect_Runway.js"></script>
         <script src="scripts/flightPlanViewer.js"></script>
-        <script src="scripts/atisHandler.js"></script>
+        
     </body>
 </html>

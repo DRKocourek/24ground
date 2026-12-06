@@ -20,4 +20,5 @@ function selectAcft(acft) {
 
     selectedElement.setAttribute("id", "selected" + color);
     previousElement = selectedElement;
+    positionPlanes(last_message);
 }

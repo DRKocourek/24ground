@@ -49,7 +49,7 @@ function generateIFR() {
     };
     no_flp = false;
 
-    //this line is vibe coded lmao
+    //this line is vibe coded lmao, i dont do shit at regex lol
     const result = template.replace(/{(\w+)}/g, (_, key) => variables[key]);
     IFRslot.textContent = result;
 

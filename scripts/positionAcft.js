@@ -1,4 +1,5 @@
 let ws;
+let last_message;
 async function setup() {
   await serverPromise;
   await flpPromise;
@@ -12,8 +13,8 @@ async function setup() {
     };
     ws.onmessage = (event) => {
       const message = JSON.parse(event.data);
-      deleteInactive(message);
       positionPlanes(message);
+      last_message = message;
     }
     ws.onclose = () => {
       console.log("Acft data websocket closed, reconnecting in 3 seconds...");
@@ -55,7 +56,7 @@ let previousCallsign = []
 
 
 
-function deleteInactive(message) {
+/*function deleteInactive(message) {
   //check if the array is empty
   if (previousCallsign.length === 0) {
     for(const aircraft in message.d){
@@ -77,7 +78,7 @@ function deleteInactive(message) {
     }
   }
   previousCallsign = allAcft;
-}
+}*/
 
 
 
@@ -96,19 +97,16 @@ function worldToMap(x, y) {
 
 function positionPlanes(message) {
   const planes = message.d;
-
+  try {
+    document.querySelector('#planes').innerHTML = '';
+  } catch(err) {
+    console.error(err);
+  }
   
   for (const planeId in planes) {
     const plane = planes[planeId];
     wind_text.textContent = plane.wind;
     //safely delete the non updated aircraft
-    try {
-        document.querySelectorAll("#planes [data-id]").forEach(el => {
-          if (el.dataset.id === planeId) el.remove();
-          });
-    } catch(err) {
-      console.error(err);
-    }
   //create and place the elements onto the map
     let coordinates = worldToMap(plane.position.x, plane.position.y);
     const img = document.createElement('img');
@@ -116,14 +114,14 @@ function positionPlanes(message) {
     img.width = acft_width;
     img.style.position = "absolute";
     if (acft_width <= 6) {
-      img.style.top= `${coordinates.y + (acft_width)}px`;
-      img.style.left = `${coordinates.x + (acft_width*1.6)}px`;
+      img.style.top= `${coordinates.y + (acft_width)*1.5}px`;
+      img.style.left = `${coordinates.x + (acft_width*2.9)}px`;
     } else if(acft_width <= 8) {
       img.style.top= `${coordinates.y + (acft_width)*0.7}px`;
-      img.style.left = `${coordinates.x + (acft_width)}px`;
+      img.style.left = `${coordinates.x + (acft_width)*1.3}px`;
     } else if(acft_width <= 10) {
       img.style.top= `${coordinates.y + (acft_width)*0.4}px`;
-      img.style.left = `${coordinates.x + (acft_width)*.5}px`;
+      img.style.left = `${coordinates.x + (acft_width)*.9}px`;
     } else {
       img.style.top= `${coordinates.y + (20 -acft_width)*.5}px`;
       img.style.left = `${coordinates.x + (20-acft_width)*0.9}px`;
@@ -155,11 +153,12 @@ function positionPlanes(message) {
     aircraft_info.setAttribute("class", planeId + " acft_info");
 
 
+
     if (flp) {
       callsign.textContent = flp.callsign;
       callsign.setAttribute("onclick", "selectAcft('" + flp.callsign + "');");
       img.setAttribute("onclick", "selectAcft('" + flp.callsign + "');");
-
+      callsign.dataset.id = flp.callsign;
     } else {
       callsign.textContent = planeId;
       callsign.setAttribute("onclick", 'selectAcft("' + planeId + '");');
@@ -189,7 +188,18 @@ function positionPlanes(message) {
         plane_alt = Math.round(plane.altitude / 100)*100;
 
       }
-        aircraft_info.textContent = `${plane.speed}kts   ${plane_alt}'   ${plane.heading}`;
+      let plane_heading = plane.heading;
+      if(plane.heading < 100) {
+        plane_heading = "0" + plane.heading;
+        if(plane.heading < 10) {
+          plane_heading = "00" + plane.heading;
+        }
+      }
+        aircraft_info.textContent = `${plane.speed}kts   ${plane_alt}'   ${plane_heading}°`;
+    } else {
+      if (flp) {
+        aircraft_info.textContent = `${flp.arriving}  FL${flp.flightlevel}`
+      }
     }
 
     
@@ -212,7 +222,7 @@ function positionPlanes(message) {
     img.src = getIconByICAO(plane.aircraftType);
 
     img.dataset.id = planeId;
-    callsign.dataset.id = planeId;
+    callsign.dataset.id = flp ? flp.callsign : planeId;
     aircraft_info.dataset.id = planeId; 
 
     let planediv = document.getElementById("planes");
