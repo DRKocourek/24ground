@@ -49,6 +49,7 @@ async function selectStation() {
             atis_menu.style = "display: none;";
         }
     }
+    handleArrivals();
 }
 function toggleStationMenu() {
     if(selectionToggle) {
