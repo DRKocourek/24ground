@@ -14,7 +14,6 @@ function toggleArrivalMenu() {
 }
 
 async function handleArrivals() {
-    console.log(airport.value);
     await sleep(1000);
 
     try {

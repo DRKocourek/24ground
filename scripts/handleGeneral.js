@@ -14,7 +14,6 @@ async function setupGeneralWS() {
       const message = JSON.parse(event.data);
       if (message.type === "FLIGHT_PLAN") {
         flightplans = message.data;
-        console.log(flightplans);
         handleArrivals();
       } else if (message.type === "ATIS") {
         atis = message.data;
