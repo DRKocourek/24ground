@@ -20,7 +20,7 @@ async function selectStation() {
         GND.style.display = "none";
         station.value = "TWR";
     }
-    arrivals_header.textContent = airport.value + " arr            } catch(err) {}";
+    arrivals_header.textContent = airport.value + " arr";
     display_station.textContent = airport.value + "_" + station.value;
     station_display.textContent = "Select station (" + airport.value + "_" +  station.value + ")";
 
