@@ -7,6 +7,7 @@ let display_station = document.getElementById("display_position");
 let GND = document.getElementById("GND_station");
 let rnw_select = document.getElementById("rnw_select");
 let station_display = document.getElementById("station_display");
+let arrivals_header = document.getElementById("arrivals_header");
 airport.value = "IRFD";
 async function selectStation() {
     fetchControllers();
@@ -19,6 +20,7 @@ async function selectStation() {
         GND.style.display = "none";
         station.value = "TWR";
     }
+    arrivals_header.textContent = airport.value + " arr            } catch(err) {}";
     display_station.textContent = airport.value + "_" + station.value;
     station_display.textContent = "Select station (" + airport.value + "_" +  station.value + ")";
 
