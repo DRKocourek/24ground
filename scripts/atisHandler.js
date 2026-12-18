@@ -46,8 +46,8 @@ async function atisHandler() {
             }
                 if (previousATIS != atis[i].content) {
                     if(previousATIS != undefined) {
-                        atis_notification.currentTime = 0;  
-                        await atis_notification.play();
+                        atis_notification.currentTime = 0;
+                        playSound("atis_notification", atis_notification);
                         atis_notification_text.style="";
                         await sleep(6000);
                         atis_notification_text.style="display: none;";
@@ -75,8 +75,10 @@ function updateATIS() {
 function toggleATISMenu() {
     if(atis_hidden) {
         if(station.value === "GND") {
+            closePanels("atis_menu_GND");
             atis_menu_gnd.style = "";
         } else {
+            closePanels("atis_menu");
             atis_menu.style = "";
         }
         atis_hidden = false;

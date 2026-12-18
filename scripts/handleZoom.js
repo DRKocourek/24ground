@@ -12,6 +12,16 @@ let zoomAnchorX = 0;
 let zoomAnchorY = 0;
 let zoomFrame = null;
 let lastFrameTime = 0;
+let zoomAnimationEnabled = true;
+try {
+  zoomAnimationEnabled = localStorage.getItem("zoomAnimation") !== "off";
+} catch (err) {}
+
+function repositionPlanes() {
+  if (typeof last_message !== "undefined" && last_message) {
+    positionPlanes(last_message);
+  }
+}
 
 function updatePlaneLabelSizes() {
   const layer = document.getElementById("planes");
@@ -53,6 +63,28 @@ function stopZoomAnimation() {
   targetZoom = zoom;
 }
 
+function applyWheelZoom(newZoom, anchorX, anchorY) {
+  stopZoomAnimation();
+  const mapX = (anchorX - panX) / zoom;
+  const mapY = (anchorY - panY) / zoom;
+  zoom = newZoom;
+  targetZoom = newZoom;
+  panX = anchorX - mapX * newZoom;
+  panY = anchorY - mapY * newZoom;
+  applyView(true);
+  repositionPlanes();
+}
+
+function setZoomAnimationEnabled(enabled) {
+  zoomAnimationEnabled = !!enabled;
+  try {
+    localStorage.setItem("zoomAnimation", zoomAnimationEnabled ? "on" : "off");
+  } catch (err) {}
+  if (!zoomAnimationEnabled && zoomFrame !== null) {
+    applyWheelZoom(targetZoom, zoomAnchorX, zoomAnchorY);
+  }
+}
+
 function setView(centerX, centerY, newZoom) {
   stopZoomAnimation();
   zoom = newZoom;
@@ -80,9 +112,7 @@ function zoomAnimationFrame(now) {
   }
   if (zoom === targetZoom) {
     zoomFrame = null;
-    if (typeof last_message !== "undefined" && last_message) {
-      positionPlanes(last_message);
-    }
+    repositionPlanes();
     return;
   }
   zoomFrame = requestAnimationFrame(zoomAnimationFrame);
@@ -100,7 +130,12 @@ document.addEventListener("wheel", function (e) {
     delta *= window.innerHeight;
   }
   const factor = Math.exp(-delta * ZOOM_SENSITIVITY);
-  targetZoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, targetZoom * factor));
+  const newZoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, targetZoom * factor));
+  if (!zoomAnimationEnabled) {
+    applyWheelZoom(newZoom, e.clientX, e.clientY);
+    return;
+  }
+  targetZoom = newZoom;
   zoomAnchorX = e.clientX;
   zoomAnchorY = e.clientY;
   if (zoomFrame === null) {

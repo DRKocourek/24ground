@@ -9,6 +9,7 @@ function toggleIFRmenu() {
         IFRMenu.setAttribute("style", "display:none;");
         IFRToggle = false;
     } else {
+        closePanels("IFR_menu");
         IFRMenu.setAttribute("style", "");
         IFRToggle = true;
     }

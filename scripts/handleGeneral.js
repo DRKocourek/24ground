@@ -40,3 +40,37 @@ async function setupGeneralWS() {
   };
 
 const flpPromise = setupGeneralWS();
+
+function closePanels(exceptId) {
+    const panelIds = [
+        "IFR_menu",
+        "station_menu",
+        "flightplan_menu",
+        "atis_menu",
+        "atis_menu_GND",
+        "arrivals_menu",
+        "settings_menu"
+    ];
+    panelIds.forEach(id => {
+        if (id === exceptId) return;
+        const panel = document.getElementById(id);
+        if (panel) panel.style.display = "none";
+    });
+    if (exceptId !== "IFR_menu") IFRToggle = false;
+    if (exceptId !== "station_menu") selectionToggle = false;
+    if (exceptId !== "flightplan_menu") flp_menu_toggle = false;
+    if (exceptId !== "atis_menu" && exceptId !== "atis_menu_GND") atis_hidden = true;
+    if (exceptId !== "arrivals_menu") ArrivalToggle = false;
+    if (exceptId !== "settings_menu") settings_hidden = true;
+}
+
+function closePanel(id) {
+    const panel = document.getElementById(id);
+    if (panel) panel.style.display = "none";
+    if (id === "IFR_menu") IFRToggle = false;
+    if (id === "station_menu") selectionToggle = false;
+    if (id === "flightplan_menu") flp_menu_toggle = false;
+    if (id === "atis_menu" || id === "atis_menu_GND") atis_hidden = true;
+    if (id === "arrivals_menu") ArrivalToggle = false;
+    if (id === "settings_menu") settings_hidden = true;
+}

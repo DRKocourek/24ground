@@ -165,13 +165,14 @@ function positionPlanes(message) {
     }
     if (callsign.textContent === selectedAcft) {
       callsign.setAttribute("id", "selected" + color);
+      img.classList.add("selected");
     }
     if(plane.isEmergencyOccuring) {
       callsign.style.color = "red";
       if(!emergencies.includes(planeId)) {
         emergencies.push(planeId);
         emergency_sfx = new Audio("sfx/emergency_alert.wav");
-        emergency_sfx.play();
+        playSound("emergency_alert", emergency_sfx);
       }
     }
 
