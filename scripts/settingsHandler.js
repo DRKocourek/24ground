@@ -10,7 +10,7 @@ let c_size = "default";
 
 function toggleSettings() {
     if(settings_hidden) {
-        closePanels("settings_menu");
+        closePanel("settings_menu");
         settings_hidden = false;
         settings_menu.style = "";
         syncSettingsUI();
@@ -214,8 +214,8 @@ function applyMapColor(land) {
     if (!img) return;
     land = validHex(land, DEFAULT_MAP_LAND);
     if (land === DEFAULT_MAP_LAND) {
-        if (!img.src.endsWith("/other/map_theme.svg")) {
-            img.src = "other/map_theme.svg";
+        if (!img.src.endsWith("/other/map_teal.svg")) {
+            img.src = "other/map_teal.svg";
         }
         return;
     }

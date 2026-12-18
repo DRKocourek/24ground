@@ -9,11 +9,11 @@ function toggleIFRmenu() {
         IFRMenu.setAttribute("style", "display:none;");
         IFRToggle = false;
     } else {
-        closePanels("IFR_menu");
+        closePanel("IFR_menu");
         IFRMenu.setAttribute("style", "");
         IFRToggle = true;
     }
-    generateIFR
+    generateIFR();
 }
 let incorrect_FL  = false;
 let need_odd_alt = false;

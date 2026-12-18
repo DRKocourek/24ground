@@ -1,0 +1,503 @@
+body {
+    background-color: black;
+    color: white;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+}
+#background {
+position: absolute;
+width: 9000px;
+transform: translate(-4600px, -4280px) scaleX(1) scaleY(1.163);
+z-index: 0;
+}
+
+#planes {
+position: absolute;
+-moz-user-select: -moz-none;
+-khtml-user-select: none;
+-webkit-user-select: none;
+-ms-user-select: none;
+user-select: none;
+}
+
+
+#map {
+position: relative;
+-moz-user-select: -moz-none;
+-khtml-user-select: none;
+-webkit-user-select: none;
+-ms-user-select: none;
+user-select: none;
+}
+#ITKO {
+position: absolute;
+bottom: 3197px; /*3240 3245 3160*/
+left: -941px;  /*-900 -910 -965*/
+transform: rotate(90deg) scaleX(1.15) scaleY(1); /*85 87 90*/
+width: 490px; /*400 400 525*/
+height: 630px; /* 0 0 690*/
+
+}
+#ILAR {
+position: absolute;
+bottom: -3705px;
+left: 1882px;
+transform: rotate(90deg) scaleX(1.17) scaleY(0.93);
+width: 215px;
+height: 260px;
+}
+#IRFD {
+position: absolute;
+bottom: -2520px; /*-2545 -2550 -2523 -2520-these are almost perfect*/
+left: -442px; /*-425 -427 -435 -445-these are almost perfect*/
+transform: rotate(90deg) scaleX(1.2) scaleY(1); /*87 87 90 90-these are almost perfect*/
+width: 420px; /*385 393 380 415-these are almost perfect*/
+height: 490px; /* 00 00 480 490-these are almost perfect*/
+}
+#IPPH {
+position: absolute;
+bottom: 1990px; /*1947 2000 2003*/
+left: 1507px;  /*1513 1515 1510*/
+transform: rotate(90deg) scaleX(1.25) scaleY(1.02);/*90 90 90*/
+width: 370px; /*365 340 345*/
+height: 440px; /* 00 420 420*/
+}
+#IKFL {
+position: absolute;
+bottom: -105px; /*3240 3245 3160*/
+left: -4166px;  /*-900 -910 -965*/
+transform: rotate(90deg) scaleX(1.05) scaleY(0.9); /*85 87 90*/
+width: 420px; /*400 400 525*/
+height: 490px; /* 0 0 690*/
+
+}
+#approaches {
+position: absolute;
+top: 0;
+left: 0;
+overflow: hidden;
+}
+#approaches svg {
+display: block;
+}
+
+#taxiways {
+font-size: 8px;
+color: whitesmoke;
+font-weight: 300;
+font-family: "Inconsalata", monospace;
+-moz-user-select: -moz-none;
+-khtml-user-select: none;
+-webkit-user-select: none;
+-ms-user-select: none;
+user-select: none;
+}
+
+#top_bar {
+z-index: 10;
+background-color:rgb(15, 15, 15);
+width: 101%;
+height: 40px;
+position: absolute;
+left: -0.5%;
+top: 0%;
+}
+#top_bar p {
+padding-left: 25px;
+-moz-user-select: -moz-none;
+-khtml-user-select: none;
+-webkit-user-select: none;
+-ms-user-select: none;
+user-select: none;
+display: inline-flex;
+}
+#top_bar p:hover {
+cursor: pointer;
+}
+
+
+#selected {
+color:  rgb(255, 88, 88);
+z-index: 10;
+}
+
+#selected_white {
+color: rgb(130, 130, 130);
+z-index: 10;
+}
+
+#selected_yellow {
+color: rgb(159, 125, 42);
+z-index: 10;
+}
+
+#IFR_menu {
+width: 30.7%;
+height: 650%;
+background-color: rgb(15, 15, 15);
+font-family: monospace;
+font-size: 16px;
+z-index: 10;
+position: absolute;
+top: 105%;
+
+}
+#arrivals_menu {
+width: 20%;
+height: 2305%;
+background-color: rgb(15, 15, 15);
+font-family: monospace;
+font-size: 12px;
+z-index: 10;
+position: absolute;
+top: 105%;
+left: 79.5%;
+z-index: 4;
+}
+.arr_callsign {
+    font-family: monospace;
+    font-weight: lighter;
+    padding-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+.arr_origin {
+    font-family: monospace;
+    font-weight: lighter;
+    padding-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+.arr_type {
+    font-family: monospace;
+    font-weight: lighter;
+    padding-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+hr {
+    border: none;
+    height: 1px;
+    background: black;
+    margin-top: 3px;
+    margin-bottom: 3px;
+}
+#station_menu {
+width: 14.9%;
+height: 200%;
+background-color: rgb(15, 15, 15);
+top: 105%;
+left: 30.8%;
+position: absolute;
+margin-left: 0px;
+padding-top: 1px;
+font-family: monospace;
+font-size: 16px;
+z-index: 10;
+}
+#atis_menu {
+width: 23.6%;
+height: 800%;
+background-color: rgb(15, 15, 15);
+top: 105%;
+left: 76.3%;
+position: absolute;
+margin-left: 0px;
+padding-top: 1px;
+font-family: monospace;
+font-size: 16px;
+z-index: 11;
+}
+#atis_menu_GND {
+width: 23.6%;
+height: 500%;
+background-color: rgb(15, 15, 15);
+top: 105%;
+left: 76.3%;
+position: absolute;
+margin-left: 0px;
+padding-top: 1px;
+font-family: monospace;
+font-size: 16px;
+z-index: 11;
+}
+.IFR_text p:hover {
+    cursor: pointer;
+}
+.IFR_text {
+    background-color: black;
+    border-radius: 8px;
+    padding-top: 3px;
+    margin-left: 15px;
+    padding-left: 0;
+    padding-right: 25px;
+    padding-bottom: 8px;
+    margin-right: 0px;
+    margin-bottom: 2px;
+    width: fit-content;
+    max-width: 86%;
+}
+.ATIS_text {
+    background-color: black;
+    border-radius: 8px;
+    padding-top: 3px;
+    margin-left: 15px;
+    padding-right: 25px;
+    padding-bottom: 8px;
+    margin-right: 0px;
+    margin-bottom: 2px;
+    width: 50%;
+    height: 65%;
+    left: 30%;
+    top: 20%;
+    position: absolute;
+}
+
+
+#flightplan_menu {
+position: absolute;
+top: 105%;
+width: 30.4%;
+height: 550%;
+background-color: rgb(15, 15, 15);
+margin-left: 45.8%;
+padding-top: 1px;
+font-family: monospace;
+font-size: 16px;
+z-index: 10;
+}
+#cookie_Banner {
+position: absolute;
+left: 77%;
+bottom: 1%;
+width: 21%;
+padding:10px;
+padding-top: 0px;
+padding-bottom: 0px;
+background-color: rgb(51, 51, 51);
+opacity: 0.8;
+border-radius: 10px;
+}
+#cookie_Banner p{
+font-size: 13px;
+}
+#cookie_Banner h3 {
+padding-top: 10px;
+}
+#cookie_Banner button {
+border: none;
+border-radius: 5px;
+color: white;
+background-color: black;
+margin-bottom: 10px;
+font-size: large;
+}
+
+#cookie_policy {
+width: 50%;
+}
+select {
+    background-color: black;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: larger;
+    margin-top: 0px;
+    margin-left: 20px;
+}
+footer {
+    position: relative;
+    bottom: 0%;
+    text-align: center;
+    left: 42%;;
+    z-index: 15;
+}
+footer a {
+    color: gray;
+    z-index: 15;
+}
+
+#rnw_select {
+font-size: x-large;
+margin-top: 10px;
+margin-bottom: 0px;
+margin-left: 0px;
+font-weight: bold;
+}
+#initial_climb {
+background-color: black;
+border: none;
+border-radius: 7px;
+font-size: x-large;
+width: 50px;
+color:white;
+font-weight: bold;
+padding-left: 8px;
+padding-right:0px;
+}
+.runways {
+    background-color: black;
+    border: none;
+    border-radius: 7px;
+    font-size: x-large;
+    width: 120px;
+    color:white;
+    font-weight: bold;
+    padding-left: 8px;
+    padding-right:0px;
+    margin-left: 10px;
+    margin-top: 5px;
+}
+#copy_command {
+position: absolute;
+left: 1.5%;
+top: 85%;
+padding: 5px;
+background-color: black;
+color: white;
+font-weight: bold;
+border: none;
+font-size: 16px;
+border-radius: 5px;
+}
+#charts_link {
+background-color: black;
+border: none;
+border-radius: 7px;
+font-size: x-large;
+width: 120px;
+color:white;
+font-weight: bold;
+padding-left: 8px;
+padding-right:0px;
+margin-left: 10px;
+margin-top: 10px;
+}
+.warning {
+    background-color:orange;
+    border-radius: 7px;
+    width: 500px;
+    margin-left: 10px;
+    padding-left: 0;
+    padding-right: 20px;
+}
+
+.aircraft {
+    filter: brightness(0) saturate(100%) invert(79%) sepia(79%) saturate(656%) hue-rotate(155deg) brightness(102%) contrast(108%);
+}
+#runway_warning {
+position:absolute;
+transform: scale(0.5) translate(-2100px, -7015px) rotate(55deg);
+z-index: 10;
+}
+
+.callsign,
+.callsign_white,
+.callsign_yellow,
+.acft_info {
+    white-space: nowrap;
+}
+
+
+.acft_info {
+    font-family: monospace;
+    font-weight: lighter;
+    font-size: 4px;
+    padding-top: 13px;
+    color: #ffffff;
+    position: absolute;
+}
+
+.callsign {
+    font-family: monospace;
+    font-weight: 600;
+    font-size: 7px;
+    padding-top: 3px;
+    color: #fe8377;
+}
+
+
+
+.callsign_white {
+    font-family: monospace;
+    font-weight: 600;
+    font-size: 7px;
+    padding-top: 3px;
+    color: white;
+}
+
+.callsign_yellow {
+    font-family: monospace;
+    font-weight: 600;
+    font-size: 7px;
+    padding-top: 3px;
+    color: #FFBC42;
+}
+
+#controllers {
+position: absolute;
+left: 80%;
+top: 88.5%;
+z-index: 10;
+}
+
+#CTR, #TWR, #GND {
+position: relative;
+z-index: 10;
+}
+
+#atis_notification_text {
+color: black;
+background-color: yellow;
+border-radius: 10px;
+width: fit-content;
+padding-left: 40px;
+padding-right: 40px;
+padding-top: 7px;
+padding-bottom: 7px;
+position: absolute;
+left: 45%;
+top: 80%;
+z-index: 3;
+}
+
+#flightplan_error_text {
+color: black;
+background-color: red;
+border-radius: 10px;
+width: fit-content;
+padding-left: 40px;
+padding-right: 40px;
+padding-top: 7px;
+padding-bottom: 7px;
+position: absolute;
+left: 45%;
+top: 80%;
+z-index: 3;
+}
+
+#settings_menu {
+position: relative;
+background-color: rgb(32, 32, 32);
+text-align: center;
+border: none;
+width: 40%;
+left:30%;
+margin-top: 5%;
+padding-top: 1px;
+padding-bottom: 20px;
+align-items: center;
+justify-items: center;
+z-index: 20;
+border: solid;
+border-width: 1px;
+border-color: black;
+}
+
+#loadingscreen{
+width: 100%;
+height: 100%;
+background-color: black;
+z-index: 100;
+}

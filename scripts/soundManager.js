@@ -1,10 +1,10 @@
 const SOUND_FILES = {
-    atis_notification: "sfx/atis_notification.wav",
-    atc_online: "sfx/atc_online.wav",
-    atc_offline: "sfx/atc_offline.wav",
-    emergency_alert: "sfx/emergency_alert.wav",
-    error: "sfx/error.wav",
-    runway_warning: "sfx/runway_warning.wav"
+    atis_notification: "sfx/atis_notification.mp3",
+    atc_online: "sfx/atc_online.mp3",
+    atc_offline: "sfx/atc_offline.mp3",
+    emergency_alert: "sfx/emergency_alert.mp3",
+    error: "sfx/error.mp3",
+    runway_warning: "sfx/runway_warning.mp3"
 };
 
 function isSoundEnabled(key) {

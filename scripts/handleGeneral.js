@@ -65,6 +65,10 @@ function closePanels(exceptId) {
 }
 
 function closePanel(id) {
+
+}
+
+function closePanel(id) {
     const panel = document.getElementById(id);
     if (panel) panel.style.display = "none";
     if (id === "IFR_menu") IFRToggle = false;

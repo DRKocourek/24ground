@@ -103,8 +103,8 @@ async function handleControllers() {
     }
 }
 
-let atc_online = new Audio("sfx/atc_online.wav");
-let atc_offline = new Audio("sfx/atc_offline.wav");
+let atc_online = new Audio("sfx/atc_online.mp3");
+let atc_offline = new Audio("sfx/atc_offline.mp3");
 
 function sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));

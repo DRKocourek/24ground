@@ -8,7 +8,7 @@ function toggleArrivalMenu() {
         ArrivalMenu.setAttribute("style", "display:none;");
         ArrivalToggle = false;
     } else {
-        closePanels("arrivals_menu");
+        closePanel("arrivals_menu");
         ArrivalMenu.setAttribute("style", "");
         ArrivalToggle = true;
     }

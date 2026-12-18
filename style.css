@@ -30,7 +30,7 @@
     --ok: #43d6a5;
     --radius: 12px;
     --bar-h: 46px;
-    --edge: 16px;
+    --edge: 8px;
     --mono: "Inconsolata", ui-monospace, SFMono-Regular, Menlo, monospace;
     --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
@@ -316,43 +316,43 @@ body {
 }
 
 #IFR_menu {
-    left: var(--edge);
+    left: 0;
     width: 404px;
     max-width: calc(100vw - 36px);
     padding: 18px;
 }
 
 #station_menu {
-    left: calc(var(--edge) + 416px);
+    left: 413px;
     width: 286px;
     max-width: calc(100vw - 36px);
     padding: 18px;
 }
 
 #flightplan_menu {
-    left: 50%;
+    left: 48.3%;
     transform: translateX(-50%);
     width: 440px;
-    max-width: calc(100vw - 36px);
+    max-width: calc(100vw - 36px);;
     padding: 18px;
 }
 
 #atis_menu {
-    right: var(--edge);
+    left: 60.2%;
     width: 404px;
     max-width: calc(100vw - 36px);
     padding: 18px;
 }
 
 #atis_menu_GND {
-    right: var(--edge);
+    left: 60.2%;
     width: 404px;
     max-width: calc(100vw - 36px);
     padding: 18px;
 }
 
 #arrivals_menu {
-    right: var(--edge);
+    right: 0;
     width: 350px;
     max-width: calc(100vw - 36px);
     padding: 18px;

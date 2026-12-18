@@ -114,8 +114,8 @@ function positionPlanes(message) {
     img.width = acft_width;
     img.style.position = "absolute";
     if (acft_width <= 6) {
-      img.style.top= `${coordinates.y + (acft_width)*1.5}px`;
-      img.style.left = `${coordinates.x + (acft_width*2.9)}px`;
+      img.style.top= `${coordinates.y + (acft_width)*1}px`;
+      img.style.left = `${coordinates.x + (acft_width*2)}px`;
     } else if(acft_width <= 8) {
       img.style.top= `${coordinates.y + (acft_width)*0.7}px`;
       img.style.left = `${coordinates.x + (acft_width)*1.3}px`;
@@ -171,7 +171,7 @@ function positionPlanes(message) {
       callsign.style.color = "red";
       if(!emergencies.includes(planeId)) {
         emergencies.push(planeId);
-        emergency_sfx = new Audio("sfx/emergency_alert.wav");
+        emergency_sfx = new Audio("sfx/emergency_alert.mp3");
         playSound("emergency_alert", emergency_sfx);
       }
     }
