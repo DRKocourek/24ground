@@ -71,6 +71,7 @@ fetch("airlines.json")
     .catch(() => {});
 
 function formatWindCallsign(callsign) {
+    if (legacy) return;
     if (!callsign) return "";
     const fp = getFlightPlanFor(callsign);
     const name = findAirlineName(callsign) || findAirlineName(fp ? fp.realcallsign : "");

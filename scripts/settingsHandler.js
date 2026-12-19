@@ -4,7 +4,6 @@ const ifr_field = document.getElementById("IFR_format");
 const callsign_color_field = document.getElementById("callsign_color");
 const callsign_size_field = document.getElementById("callsign_size")
 
-
 let color = "";
 let c_size = "default";
 
@@ -210,12 +209,13 @@ function getPresetTheme(id) {
 }
 
 function applyMapColor(land) {
+    if(legacy) return;
     const img = document.getElementById("background");
     if (!img) return;
     land = validHex(land, DEFAULT_MAP_LAND);
     if (land === DEFAULT_MAP_LAND) {
-        if (!img.src.endsWith("/other/map_teal.svg")) {
-            img.src = "other/map_teal.svg";
+        if (!img.src.endsWith("/other/map_theme.svg")) {
+            img.src = "other/map_theme.svg";
         }
         return;
     }
@@ -229,7 +229,7 @@ function applyMapColor(land) {
             update(mapTemplate);
             return;
         }
-        if (!mapRequest) {
+        if (!mapRequest && !legacy) {
             mapRequest = fetch("other/map_theme.svg")
                 .then(response => response.ok ? response.text() : "")
                 .catch(() => "");
@@ -243,6 +243,7 @@ function applyMapColor(land) {
 }
 
 function applyThemeColors(theme) {
+    if(legacy) return;
     const rootStyle = document.documentElement.style;
     const tealRgb = hexToRgb(theme.topbar);
     const accentRgb = hexToRgb(theme.accent);

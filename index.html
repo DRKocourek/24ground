@@ -9,6 +9,7 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap" rel="stylesheet">
         <link rel="shortcut icon" href="other/logo.svg" type="image/x-icon">
+
     </head>
     <body>
         <div id="app">
@@ -280,7 +281,7 @@
         <div id="zoomable">
             <div id="main">
                 <div id="map">
-                    <img src="other/map_dark.svg" alt="" id="background" draggable="false">
+                    <img src="other/map_old.svg" alt="" id="background" draggable="false">
                     <img src="charts/ITKO.svg?v=2" alt="" id="ITKO" draggable="false">
                     <img src="charts/ILAR.svg?v=2" alt="" id="ILAR" draggable="false">
                     <img src="charts/IRFD.svg?v=2" alt="" id="IRFD" draggable="false">
@@ -301,6 +302,8 @@
             <a href="https://status.drkocourek.stream/">Status</a>
             <span>|</span>
             <span class="footer_version">v0.4 open beta</span>
+            <span>|</span>
+            <a href="" onclick="localStorage.setItem('legacy', true); checkRedirect();">Switch to legacy UI</a>
         </footer>
 
         <div id="cookie_Banner" style="display:none;">
@@ -312,7 +315,7 @@
                 <button onclick="dontShow()">Don't show again</button>
             </div>
         </div>
-
+        <script src="scripts/redirectManager.js"></script>
         <script src="scripts/fetchServer.js?v=2"></script>
         <script src="scripts/bannerManager.js?v=2"></script>
         <script src="scripts/soundManager.js?v=2"></script>

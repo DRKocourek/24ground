@@ -114,8 +114,8 @@ function positionPlanes(message) {
     img.width = acft_width;
     img.style.position = "absolute";
     if (acft_width <= 6) {
-      img.style.top= `${coordinates.y + (acft_width)*1}px`;
-      img.style.left = `${coordinates.x + (acft_width*2)}px`;
+      img.style.top= `${coordinates.y + (acft_width)*1.5}px`;
+      img.style.left = `${coordinates.x + (acft_width*3.2)}px`;
     } else if(acft_width <= 8) {
       img.style.top= `${coordinates.y + (acft_width)*0.7}px`;
       img.style.left = `${coordinates.x + (acft_width)*1.3}px`;
@@ -202,13 +202,17 @@ function positionPlanes(message) {
       }
     }
 
-    
-    if (zoom >= 1.5) {
+    if(zoom >= 3.9) {
       callsign.style.top = `${coordinates.y + (5)}px`;
       callsign.style.left = `${coordinates.x + (15)}px`;
       aircraft_info.style.top = `${coordinates.y + (10/zoom*0.8)}px`;
       aircraft_info.style.left = `${coordinates.x + (15)}px`;
-    } else{
+    } else if (zoom >= 1) {
+      callsign.style.top = `${coordinates.y + (5)}px`;
+      callsign.style.left = `${coordinates.x + (15)}px`;
+      aircraft_info.style.top = `${coordinates.y + (10/zoom*0.8)}px`;
+      aircraft_info.style.left = `${coordinates.x + (15)}px`;
+    } else {
       callsign.style.top = `${coordinates.y + (3 / zoom)}px`;
       callsign.style.left = `${coordinates.x + (3 / zoom)}px`;
       aircraft_info.style.top = `${coordinates.y + (10 / zoom*1.5) + 10}px`;

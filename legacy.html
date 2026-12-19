@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-legacy="true">
     <head>
         <title>24ground</title>
         <link rel="stylesheet" href="style_legacy.css">
@@ -163,7 +163,7 @@
         <div id="main">
 
             <div id="map">
-                <img src="other/map_new.svg" alt="" id="background" draggable="false">
+                <img src="other/map_old.svg" alt="" id="background" draggable="false">
                 <img src="charts/ITKO.svg" alt=""id="ITKO" draggable="false">
                 <img src="charts/ILAR.svg" alt="" id="ILAR" draggable="false">
                 <img src="charts/IRFD.svg" alt="" id="IRFD" draggable="false">
@@ -193,7 +193,8 @@
         <a href="https://discord.gg/UDffxdEfBZ">Discord</a> |
         <a href="https://24ground.drkocourek.stream/cookie_policy">Cookie policy</a> |
         <a href="https://status.drkocourek.stream/">Status</a> |
-        <p style="display: inline;">v0.4 open beta</p>
+        <p style="display: inline;">v0.4 open beta</p> | 
+        <a href="" onclick="localStorage.setItem('legacy', false); checkRedirect();">Switch to normal UI</a>
     </footer>
     <div id="cookie_Banner" style="display:none;">
         <h3>Just a heads up!</h3>
@@ -202,7 +203,7 @@
         <button onclick="closeBanner()">Close</button>
         <button onclick="dontShow()">Don't show again</button>
     </div>
-
+        <script src="scripts/redirectManager.js"></script>
         <script src="scripts/fetchServer.js"></script>
         <script src="scripts/bannerManager.js"></script>
         <script src="scripts/aircraftSelector.js"></script>
@@ -223,6 +224,7 @@
         <script src="scripts/bearingCalculator.js"></script>
         <script src="scripts/detect_Runway.js"></script>
         <script src="scripts/flightPlanViewer.js"></script>
+        <script src="scripts/soundManager.js"></script>
 
     </body>
 </html>

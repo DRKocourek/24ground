@@ -24,6 +24,8 @@ function setSoundEnabled(key, enabled) {
 function playSound(key, audio) {
     if (!audio || !isSoundEnabled(key)) return;
     try {
+        //checks if the particular audio file is playing and if true stops and resets playback time
+        const stopAudio = !audio.paused && !audio.ended && (audio.pause(), audio.currentTime=0);
         const result = audio.play();
         if (result && result.catch) result.catch(() => {});
     } catch (err) {}
