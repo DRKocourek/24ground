@@ -10,7 +10,7 @@ const route_text = document.getElementById("route");
 
 let flightplan_error = document.getElementById("flightplan_error_text");
 
-let error_sound = new Audio("sfx/error.wav");
+let error_sound = new Audio("sfx/error.mp3");
 
 
 async function displayFlightplan() {
@@ -30,7 +30,7 @@ async function displayFlightplan() {
         cruising_text.textContent = "FLX";
         flightrules_text.textContent = "XFR";
         route_text.textContent = "N/A";
-        error_sound.play();
+        playSound("error", error_sound);
         flightplan_error.style="";
         await sleep(6000);
         flightplan_error.style="display: none;";
@@ -43,6 +43,7 @@ function toggleFlpMenu() {
         flp_menu.style.display = "none";
         flp_menu_toggle = false;
     } else {
+        closePanel("flightplan_menu");
         flp_menu.style = "";
         flp_menu_toggle = true;
     }

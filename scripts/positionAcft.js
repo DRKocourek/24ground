@@ -115,7 +115,7 @@ function positionPlanes(message) {
     img.style.position = "absolute";
     if (acft_width <= 6) {
       img.style.top= `${coordinates.y + (acft_width)*1.5}px`;
-      img.style.left = `${coordinates.x + (acft_width*2.9)}px`;
+      img.style.left = `${coordinates.x + (acft_width*3.2)}px`;
     } else if(acft_width <= 8) {
       img.style.top= `${coordinates.y + (acft_width)*0.7}px`;
       img.style.left = `${coordinates.x + (acft_width)*1.3}px`;
@@ -128,7 +128,6 @@ function positionPlanes(message) {
     }
 
     img.style.transform = `rotate(${plane.heading}deg)`;
-    img.style.filter = "filter: brightness(0) saturate(100%) invert(99%) sepia(39%) saturate(0%) hue-rotate(233deg) contrast(100%);";
     img.setAttribute("class", planeId + " aircraft");
     img.setAttribute("draggable", "false");
     img.dataset.id = planeId;
@@ -166,13 +165,14 @@ function positionPlanes(message) {
     }
     if (callsign.textContent === selectedAcft) {
       callsign.setAttribute("id", "selected" + color);
+      img.classList.add("selected");
     }
     if(plane.isEmergencyOccuring) {
       callsign.style.color = "red";
       if(!emergencies.includes(planeId)) {
         emergencies.push(planeId);
-        emergency_sfx = new Audio("sfx/emergency_alert.wav");
-        emergency_sfx.play();
+        emergency_sfx = new Audio("sfx/emergency_alert.mp3");
+        playSound("emergency_alert", emergency_sfx);
       }
     }
 
@@ -202,13 +202,17 @@ function positionPlanes(message) {
       }
     }
 
-    
-    if (zoom >= 1.5) {
+    if(zoom >= 3.9) {
       callsign.style.top = `${coordinates.y + (5)}px`;
       callsign.style.left = `${coordinates.x + (15)}px`;
       aircraft_info.style.top = `${coordinates.y + (10/zoom*0.8)}px`;
       aircraft_info.style.left = `${coordinates.x + (15)}px`;
-    } else{
+    } else if (zoom >= 1) {
+      callsign.style.top = `${coordinates.y + (5)}px`;
+      callsign.style.left = `${coordinates.x + (15)}px`;
+      aircraft_info.style.top = `${coordinates.y + (10/zoom*0.8)}px`;
+      aircraft_info.style.left = `${coordinates.x + (15)}px`;
+    } else {
       callsign.style.top = `${coordinates.y + (3 / zoom)}px`;
       callsign.style.left = `${coordinates.x + (3 / zoom)}px`;
       aircraft_info.style.top = `${coordinates.y + (10 / zoom*1.5) + 10}px`;

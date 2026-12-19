@@ -45,9 +45,5 @@ const airportPositions = [
 
 function teleportToAirport() {
     let foundAirport = airportPositions.find(airpt => airpt.icao === airport.value);
-    panX = foundAirport.x;
-    panY = foundAirport.y;
-    planes.style.transform = `translate(${panX}px, ${panY}px)`;
-    zoomElement.style.transform = `scale(${zoom})`;
-    zoom = 2;
+    setView(foundAirport.x, foundAirport.y, 2);
 }

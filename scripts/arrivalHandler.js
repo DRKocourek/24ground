@@ -8,6 +8,7 @@ function toggleArrivalMenu() {
         ArrivalMenu.setAttribute("style", "display:none;");
         ArrivalToggle = false;
     } else {
+        closePanel("arrivals_menu");
         ArrivalMenu.setAttribute("style", "");
         ArrivalToggle = true;
     }
@@ -25,6 +26,9 @@ async function handleArrivals() {
         flp = flightplans[i];
         
         if (document.querySelector(`[data-id="${flp.callsign}"]`) !== null && airport.value === flp.arriving) {
+            let arr_row = document.createElement("div");
+            arr_row.setAttribute("class", "arr_row");
+
             let arr_callsign = document.createElement("p");
             arr_callsign.textContent = flp.callsign;
             arr_callsign.setAttribute("class", "arr_callsign");
@@ -32,17 +36,15 @@ async function handleArrivals() {
             let dep_airport = document.createElement("p");
             dep_airport.setAttribute("class", "arr_origin");
             dep_airport.textContent = flp.departing;
-            dep_airport.style = "margin-left: " + (60 - (flp.callsign.length-6)*7) + "px;";  
             
             let arr_type = document.createElement("p");
             arr_type.setAttribute("class", "arr_type");
             arr_type.textContent = flp.aircraft;
 
-
-            ArrivalContent.appendChild(arr_callsign);
-            ArrivalContent.appendChild(dep_airport);
-            ArrivalContent.appendChild(arr_type);
-            ArrivalContent.appendChild(document.createElement("hr"));
+            arr_row.appendChild(arr_callsign);
+            arr_row.appendChild(dep_airport);
+            arr_row.appendChild(arr_type);
+            ArrivalContent.appendChild(arr_row);
         }
     }
 }

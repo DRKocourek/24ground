@@ -103,8 +103,8 @@ async function handleControllers() {
     }
 }
 
-let atc_online = new Audio("sfx/atc_online.wav");
-let atc_offline = new Audio("sfx/atc_offline.wav");
+let atc_online = new Audio("sfx/atc_online.mp3");
+let atc_offline = new Audio("sfx/atc_offline.mp3");
 
 function sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
@@ -112,7 +112,7 @@ function sleep(ms) {
 
 async function controllerChanged(position, holder) {
     if (holder === null) {
-        atc_offline.play();
+        playSound("atc_offline", atc_offline);
         if (position === "CTR") {
             for(let i = 0; i <= 5; i++) {
                 ctr_text.setAttribute("style", "color: red;");
@@ -136,7 +136,7 @@ async function controllerChanged(position, holder) {
             }
         }
     } else {
-        atc_online.play();
+        playSound("atc_online", atc_online);
         if (position === "CTR") {
             for(let i = 0; i <= 5; i++) {
                 ctr_text.setAttribute("style", "color: lightgreen;");
@@ -163,50 +163,21 @@ async function controllerChanged(position, holder) {
 
 }
 
-function setupDisplayPosition() {
-        switch(localStorage.getItem("controllersDisplay")) {
-        case "top_right":
-            controllersDisplay.style = "left: 80%; top: 5%;";
-            footer.style = "position: absolute; left: 0;";
-        break;
-        case "bottom_right":
-            controllersDisplay.style = "left: 80%; top: 88.5%;";
-            footer.style = "position: absolute; left: 0;";
-        break;
-        case "bottom_left":
-            controllersDisplay.style = "left: 1%; top: 88.5%;";
-            footer.style = "position: absolute; left:76%";
-        break;
-        case "top_left":
-            controllersDisplay.style = "left: 1%; top: 5%;";
-            footer.style = "position: absolute; left: 0;";
-        break;
+function applyDisplayPosition(position) {
+    if (position !== "top_right" && position !== "bottom_right" && position !== "bottom_left" && position !== "top_left") {
+        position = "bottom_right";
     }
+    controllersDisplay.className = "controllers_" + position;
+    footer.classList.toggle("footer_right", position === "bottom_left");
+}
+
+function setupDisplayPosition() {
+    applyDisplayPosition(localStorage.getItem("controllersDisplay") || "bottom_right");
 }
 
 setupDisplayPosition();
 
 function changeDisplayPosition() {
-    switch(controllersPosition.value) {
-        case "top_right":
-            localStorage.setItem("controllersDisplay", "top_right");
-            controllersDisplay.style = "left: 80%; top: 5%;";
-            footer.style = "position: absolute; left: 0;";
-        break;
-        case "bottom_right":
-            localStorage.setItem("controllersDisplay", "bottom_right");
-            controllersDisplay.style = "left: 80%; top: 88.5%;";
-            footer.style = "position: absolute; left: 0;";
-        break;
-        case "bottom_left":
-            localStorage.setItem("controllersDisplay", "bottom_left");
-            controllersDisplay.style = "left: 1%; top: 88.5%;";
-            footer.style = "position: absolute; left:76%";
-        break;
-        case "top_left":
-            localStorage.setItem("controllersDisplay", "top_left");
-            controllersDisplay.style = "left: 1%; top: 5%;";
-            footer.style = "position: absolute; left: 0;";
-        break;
-    }
+    localStorage.setItem("controllersDisplay", controllersPosition.value);
+    applyDisplayPosition(controllersPosition.value);
 }

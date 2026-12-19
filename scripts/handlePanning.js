@@ -1,49 +1,64 @@
-const planes = document.getElementById("main");
-
 let isPanning = false;
-let startX = 0;
-let startY = 0;
-let panX = 1200;
-let panY = -2100;
+let lastMouseX = 0;
+let lastMouseY = 0;
+let latestMouseX = 0;
+let latestMouseY = 0;
+let panFrame = null;
+
+function applyPanDelta(x, y) {
+  panX += x - lastMouseX;
+  panY += y - lastMouseY;
+  lastMouseX = x;
+  lastMouseY = y;
+  applyView();
+}
+
+function flushPan() {
+  panFrame = null;
+  if (!isPanning) return;
+  applyPanDelta(latestMouseX, latestMouseY);
+}
 
 document.addEventListener("contextmenu", e => e.preventDefault());
 
-planes.style.transform = `translate(${panX}px, ${panY}px)`;
-
 document.addEventListener("mousedown", e => {
-  if (e.button === 2) {
-    isPanning = true;
-    startX = e.clientX;
-    startY = e.clientY;
-  }
+  if (e.button !== 2) return;
+  e.preventDefault();
+  isPanning = true;
+  startPan(e.clientX, e.clientY);
+  stopZoomAnimation();
 });
 
-document.addEventListener("mouseup", e => {
-  if (e.button === 2) {
-    isPanning = false;
-  }
-});
+function startPan(x, y) {
+  lastMouseX = latestMouseX = x;
+  lastMouseY = latestMouseY = y;
+}
 
 document.addEventListener("mousemove", e => {
   if (!isPanning) return;
-
-  const dx = e.clientX - startX;
-  const dy = e.clientY - startY;
-
-  planes.style.transform = `translate(${panX + (dx / zoom)}px, ${panY + (dy / zoom)}px)`;
-});
-
-document.addEventListener("mouseleave", () => {
-  if (!isPanning) return;
-  panX += (event.clientX - startX) / zoom;
-  panY += (event.clientY - startY) / zoom;
-  isPanning = false;
+  latestMouseX = e.clientX;
+  latestMouseY = e.clientY;
+  if (panFrame === null) {
+    panFrame = requestAnimationFrame(flushPan);
+  }
 });
 
 document.addEventListener("mouseup", e => {
-  if (e.button !== 2) return;
-
-  panX += (e.clientX - startX) / zoom;
-  panY += (e.clientY - startY) / zoom;
+  if (e.button !== 2 || !isPanning) return;
+  latestMouseX = e.clientX;
+  latestMouseY = e.clientY;
+  if (panFrame !== null) {
+    cancelAnimationFrame(panFrame);
+    panFrame = null;
+  }
+  applyPanDelta(latestMouseX, latestMouseY);
   isPanning = false;
+});
+
+window.addEventListener("blur", () => {
+  isPanning = false;
+  if (panFrame !== null) {
+    cancelAnimationFrame(panFrame);
+    panFrame = null;
+  }
 });

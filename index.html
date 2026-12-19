@@ -1,157 +1,276 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>24ground</title>
-        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="style.css?v=6">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap" rel="stylesheet">
         <link rel="shortcut icon" href="other/logo.svg" type="image/x-icon">
+
     </head>
     <body>
         <div id="app">
-        <div id="top_bar">
-            <p onclick="toggleIFRmenu();">IFR Clearance</p>
+        <header id="top_bar">
+            <div class="brand">
+                <span class="brand_name">24ground</span>
+            </div>
 
-            <p onclick="toggleStationMenu();" style="margin-left: 23%;" id="station_display">Select station (IRFD_TWR)</p>
-            
-            <p onclick="toggleFlpMenu();" style="margin-left: 3%;">Flight plan</p>
-            <p onclick="toggleATISMenu();" style="margin-left: 25%;" id="atis_title">ATIS Editor</p>
-            <p onclick="toggleArrivalMenu();">Arrivals</p>
+            <nav class="top_nav">
+                <p class="nav_item" onclick="toggleIFRmenu();">IFR Clearance</p>
+                <p class="nav_item nav_station" id="station_display" onclick="toggleStationMenu();">Select station (IRFD_TWR)</p>
+                <p class="nav_item" onclick="toggleFlpMenu();">Flight plan</p>
+                <p class="nav_item" id="atis_title" onclick="toggleATISMenu();">ATIS Editor</p>
+                <p class="nav_item" onclick="toggleArrivalMenu();">Arrivals</p>
+                <p class="nav_item" onclick="toggleSettings();">Settings</p>
+            </nav>
 
-            <p onclick="toggleSettings();" style="margin-left: 3%;">Settings</p>
-            <p style="font-family: monospace; font-weight: normal; margin-left: 1%;" id="wind">000/00</p>
+            <div class="top_right">
+                <p id="wind_callsign" style="display: none;"></p>
+                <span class="wind_label">Wind</span>
+                <p id="wind">000/00</p>
+            </div>
 
-            <div id="settings_menu" style="display:none;">
-                <h3>Settings</h3>
-                <label for="controllersPosition">Controllers display position: </label>
-                <select name="" id="controllersPosition" onchange="changeDisplayPosition();">
-                    <option value="top_right">Top Right</option>
-                    <option value="bottom_right" selected>Bottom Right</option>
-                    <option value="bottom_left">Bottom Left</option>
-                    <option value="top_left">Top Left</option>
-                </select>
-                <br>
-                <div style="display: flex; align-items:center; width:100%; max-width: 550px; padding-top: 10px;">
-                    <label for="IFR_format" >IFR format:</label>
-                    <textarea name="" id="IFR_format" onchange="updateIFR();" style="margin-left: 15px; width: 80%; padding-left: 3px; padding-top: 3px; padding-bottom: 5px; background-color: black; border: none; border-radius: 10px; height: 150px; color:white; "></textarea>
-                    <br>
+            <div id="settings_menu" class="panel" style="display:none;">
+                <button type="button" class="panel_close" onclick="closePanel('settings_menu')" aria-label="Close settings" title="Close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+                <div class="settings_head">
+                    <h3>Settings</h3>
                 </div>
-                <br>
-            <i style="font-weight: lighter;">Available template variables: {callsign} - (user inputted) callsign, {atis} - ATIS information letter, {arriving} - arrival airport, {departing} - departure airport, {route} - route, {initial} - initial altitude, {cruising} - cruising altitude, {minutes} - minutes (default 3), {squawk} - randomly generated squawk, {qnh} - QNH (from latest ATIS)</i>
-            <br>
-            <div>
-                <label for="callsign_color">Callsign color:</label>
-                <select name="" id="callsign_color" onchange="updateColor();">
-                    <option value="default">Default rose</option>
-                    <option value="white">Old white</option>
-                    <option value="yellow">Dusky yellow</option>
-                </select>
-                <br>
-                <br>
-                <label for="callsign_size">Callsign color:</label>
-                <select name="" id="callsign_size" onchange="updateSize();">
-                    <option value="x_small">Tiny (xtra small)</option>
-                    <option value="small">Compact (small)</option>
-                    <option value="default">Default (medium)</option>
-                    <option value="big">Wide (big)</option>
-                </select>
-            </div>
-            </div>
-            <div id="IFR_menu" style="display: none;">
-                <p id="ifr_callsign" class="IFR_text">Select aircraft first!</p>
-                <select name="IFR_rnw" id="rnw_select" onchange="generateIFR();">
 
-                </select>
-                <label for="initial">Initial Climb:</label>
-                <input type="text" name="initial" id="initial_climb">
-                <br>
-                <label for="use_semicircular" style="padding-left: 20px;">Ignore semi-circular rule</label>
-                <input type="checkbox" id="use_semicircular" onchange="toggleRule();" value="off" unchecked>
-                <p id="ifr_clearance" class="IFR_text">Select aircraft first before doing IFR clearance!</p>
+                <div class="settings_tabs" role="tablist">
+                    <button type="button" class="settings_tab active" data-tab="general" onclick="openSettingsTab('general')">General</button>
+                    <button type="button" class="settings_tab" data-tab="sounds" onclick="openSettingsTab('sounds')">Sounds</button>
+                    <button type="button" class="settings_tab" data-tab="theme" onclick="openSettingsTab('theme')">Theme</button>
+                    <button type="button" class="settings_tab" data-tab="zoom" onclick="openSettingsTab('zoom')">Zoom animation</button>
+                </div>
+
+                <div class="settings_pane" id="settings_tab_general">
+                    <div class="setting_row">
+                        <label for="controllersPosition">Controllers position</label>
+                        <select id="controllersPosition" onchange="changeDisplayPosition();">
+                            <option value="top_right">Top right</option>
+                            <option value="bottom_right" selected>Bottom right</option>
+                            <option value="bottom_left">Bottom left</option>
+                            <option value="top_left">Top left</option>
+                        </select>
+                    </div>
+
+                    <div class="setting_row">
+                        <label for="callsign_color">Callsign color</label>
+                        <select id="callsign_color" onchange="updateColor();">
+                            <option value="default">Teal</option>
+                            <option value="white">White</option>
+                            <option value="yellow">Amber</option>
+                        </select>
+                    </div>
+
+                    <div class="setting_row">
+                        <label for="callsign_size">Callsign size</label>
+                        <select id="callsign_size" onchange="updateSize();">
+                            <option value="x_small">Tiny (extra small)</option>
+                            <option value="small">Compact (small)</option>
+                            <option value="default">Default (medium)</option>
+                            <option value="big">Wide (big)</option>
+                        </select>
+                    </div>
+
+                    <div class="setting_block">
+                        <label for="IFR_format">IFR format</label>
+                        <textarea id="IFR_format" onchange="updateIFR();"></textarea>
+                    </div>
+                </div>
+
+                <div class="settings_pane" id="settings_tab_sounds" style="display:none;">
+                    <div id="sound_list"></div>
+                </div>
+
+                <div class="settings_pane" id="settings_tab_theme" style="display:none;">
+                    <div class="theme_grid" id="theme_grid"></div>
+                    <div class="setting_block">
+                        <span class="block_label">Custom colors</span>
+                        <div class="theme_custom_grid">
+                            <div class="color_field">
+                                <label for="theme_topbar">Top bar</label>
+                                <input type="color" id="theme_topbar" oninput="updateCustomThemeColor()">
+                            </div>
+                            <div class="color_field">
+                                <label for="theme_accent">Accent</label>
+                                <input type="color" id="theme_accent" oninput="updateCustomThemeColor()">
+                            </div>
+                            <div class="color_field">
+                                <label for="theme_panel">Panel</label>
+                                <input type="color" id="theme_panel" oninput="updateCustomThemeColor()">
+                            </div>
+                            <div class="color_field">
+                                <label for="theme_land">Map land</label>
+                                <input type="color" id="theme_land" oninput="updateCustomThemeColor()">
+                            </div>
+                            <div class="color_field">
+                                <label for="theme_text">Text</label>
+                                <input type="color" id="theme_text" oninput="updateCustomThemeColor()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings_pane" id="settings_tab_zoom" style="display:none;">
+                    <div class="setting_row">
+                        <div class="setting_info">
+                            <span class="setting_name">Zoom animation</span>
+                            <span class="setting_sub">Smooth zoom that eases toward the cursor</span>
+                        </div>
+                        <label class="switch" title="Turn zoom animation on or off">
+                            <input type="checkbox" id="zoom_animation_toggle" onchange="updateZoomAnimation(this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div id="IFR_menu" class="panel" style="display: none;">
+                <button type="button" class="panel_close" onclick="closePanel('IFR_menu')" aria-label="Close IFR clearance" title="Close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+                <div class="panel_title">IFR Clearance</div>
+                <p id="ifr_callsign" class="callsign_badge">Select aircraft first!</p>
+
+                <div class="field_row">
+                    <div class="field">
+                        <label for="rnw_select">Runway</label>
+                        <select id="rnw_select" onchange="generateIFR();"></select>
+                    </div>
+                    <div class="field field_narrow">
+                        <label for="initial_climb">Initial climb</label>
+                        <input type="text" id="initial_climb" name="initial">
+                    </div>
+                </div>
+
+                <label class="checkbox_row" for="use_semicircular">
+                    <input type="checkbox" id="use_semicircular" onchange="toggleRule();" value="off" unchecked>
+                    Ignore semi-circular rule
+                </label>
+
+                <p id="ifr_clearance" class="IFR_text clearance_box">Select aircraft first before doing IFR clearance!</p>
                 <p class="warning" id="semicircular_warning">Warning: this plane's flightlevel is not correct with the semi-circular rule!</p>
             </div>
-            <div id="station_menu" style="display: none;">
-                <select name="airport" id="airport" style="margin-bottom:0px;"onchange="selectStation(); teleportToAirport(); generateIFR();">
-                    <option value="IRFD" default>IRFD</option>
-                    <option value="IMLR">IMLR</option>
-                    <option value="ITKO">ITKO</option>
-                    <option value="IPPH">IPPH</option>
-                    <option value="IKFL">IKFL</option>
-                    <option value="IZOL">IZOL</option>
-                    <option value="ILAR">ILAR</option>
-                    <option value="ISAU">ISAU</option>
-                </select>
+
+            <div id="station_menu" class="panel" style="display: none;">
+                <button type="button" class="panel_close" onclick="closePanel('station_menu')" aria-label="Close station" title="Close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+                <div class="panel_title">Station</div>
+                <div class="field_row">
+                    <div class="field">
+                        <label for="airport">Airport</label>
+                        <select name="airport" id="airport" onchange="selectStation(); teleportToAirport(); generateIFR();">
+                            <option value="IRFD" default>IRFD</option>
+                            <option value="IMLR">IMLR</option>
+                            <option value="ITKO">ITKO</option>
+                            <option value="IPPH">IPPH</option>
+                            <option value="IKFL">IKFL</option>
+                            <option value="IZOL">IZOL</option>
+                            <option value="ILAR">ILAR</option>
+                            <option value="ISAU">ISAU</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="station">Position</label>
+                        <select name="station" id="station" onchange="selectStation();">
+                            <option value="TWR" default>TWR</option>
+                            <option value="GND" id="GND_station">GND</option>
+                        </select>
+                    </div>
+                </div>
                 <p id="display_position">IRFD_TWR</p>
-                <br>
-                <select name="station" id="station" style="margin-top: 0;" onchange="selectStation();">
-                    <option value="TWR" default>TWR</option>
-                    <option value="GND" id="GND_station">GND</option>
-                </select>
-            </div>
-            <div id="flightplan_menu" style="display: none;">
-                <p id="flp_callsign" class="IFR_text">Select aircraft first!</p>
-                <label for="acft_type">Type:</label>
-                    <p id="acft_type" class="IFR_text">Type</p>
-                <br>           
-                <label for="dep_apt" style="margin-left: 20px;">DEP:</label>
-                    <p id="dep_apt" class="IFR_text">XXXX</p>
-                <label for="arr_apt">ARR:</label>
-                    <p id="arr_apt" class="IFR_text">XXXX</p>
-                <p class="IFR_text" id="cruise">FLXXX</p>
-                <p class="IFR_text" id="flight_rules">XFR</p>
-
-                <p id="route" class="IFR_text">Route will appear here</p>
-            </div>
-            <div id="atis_menu" style="display: none;">
-                <p id="atis_display" class="ATIS_text" style="font-size: 15px;">ATIS will appear here</p>
-                <label for="dep_runways"> Dep rnws(separate by spaces)</label>
-                <input type="text" id="dep_runways" class="runways">
-                <br>
-                <label for="arr_runways"> Arr rnws(separate by spaces)</label>
-                <input type="text" id="arr_runways" class="runways">
-                <br>
-                <br>
-                <label for="charts_link"> Charts link: </label>
-                <br>
-                <input type="text" id="charts_link">
-                <button id="copy_command" onclick="copyATIS();">Copy command</button>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <i id="copied_text" style="display: none;">copied!</i>
-
-
             </div>
 
-            <div id="atis_menu_GND" style="display: none;">
-                <p id="atis_display_GND" class="ATIS_text" style="font-size: 15px; width:80%; left:1%; top:2%;">ATIS will appear here</p>
-            </div>
-            <div id="arrivals_menu" style="display: none;">
-                <h1 style="margin-top: 2px; margin-bottom: 2px;" id="arrivals_header">IRFD arr</h1>
-                <hr>
-                <div id="arr_content">
-                    <p class="arr_callsign">DLH225</p>
-                    <p class="arr_origin" style="margin-left: 60px;">IPPH</p>
-                    <p class="arr_type" style="margin-left:30px;"> A320</p>
-                    <hr>
-                    <p class="arr_callsign">DAL74WR</p>
-                    <p class="arr_origin" style="margin-left:53px;">IZOL</p>
-                    <p class="arr_type" style="margin-left:30px;"> B777</p>
-                    <hr>
-                    <p class="arr_callsign">ICELANDAIR-78P</p>
-                    <p class="arr_origin" style="margin-left:3px;">ITKO</p>
-                    <p class="arr_type" style="margin-left:30px;"> F16</p>
-                    <hr>
+            <div id="flightplan_menu" class="panel" style="display: none;">
+                <button type="button" class="panel_close" onclick="closePanel('flightplan_menu')" aria-label="Close flight plan" title="Close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+                <div class="panel_title">Flight plan</div>
+                <p id="flp_callsign" class="callsign_badge">Select aircraft first!</p>
+
+                <div class="flp_grid">
+                    <div class="field">
+                        <span class="meta_label">Type</span>
+                        <p id="acft_type" class="IFR_text">Type</p>
+                    </div>
+                    <div class="field">
+                        <span class="meta_label">Dep</span>
+                        <p id="dep_apt" class="IFR_text">XXXX</p>
+                    </div>
+                    <div class="field">
+                        <span class="meta_label">Arr</span>
+                        <p id="arr_apt" class="IFR_text">XXXX</p>
+                    </div>
+                    <div class="field">
+                        <span class="meta_label">Cruise</span>
+                        <p id="cruise" class="IFR_text">FLXXX</p>
+                    </div>
+                    <div class="field">
+                        <span class="meta_label">Rules</span>
+                        <p id="flight_rules" class="IFR_text">XFR</p>
+                    </div>
                 </div>
 
+                <div class="field route_field">
+                    <span class="meta_label">Route</span>
+                    <p id="route" class="IFR_text route_box">Route will appear here</p>
+                </div>
             </div>
 
-        </div>
+            <div id="atis_menu" class="panel" style="display: none;">
+                <button type="button" class="panel_close" onclick="closePanel('atis_menu')" aria-label="Close ATIS editor" title="Close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+                <div class="panel_title">ATIS</div>
+                <p id="atis_display" class="ATIS_text">ATIS will appear here</p>
+
+                <div class="field_row">
+                    <div class="field">
+                        <label for="dep_runways">Departure runways</label>
+                        <input type="text" id="dep_runways" class="runways" placeholder="e.g. 25L 25C">
+                    </div>
+                    <div class="field">
+                        <label for="arr_runways">Arrival runways</label>
+                        <input type="text" id="arr_runways" class="runways" placeholder="e.g. 25R 25L">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="charts_link">Charts link</label>
+                    <input type="text" id="charts_link">
+                </div>
+
+                <button id="copy_command" onclick="copyATIS();">Copy command</button>
+                <i id="copied_text" style="display: none;">Copied</i>
+            </div>
+
+            <div id="atis_menu_GND" class="panel" style="display: none;">
+                <button type="button" class="panel_close" onclick="closePanel('atis_menu_GND')" aria-label="Close ATIS viewer" title="Close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+                <div class="panel_title">ATIS Viewer</div>
+                <p id="atis_display_GND" class="ATIS_text">ATIS will appear here</p>
+            </div>
+
+            <div id="arrivals_menu" class="panel" style="display: none;">
+                <button type="button" class="panel_close" onclick="closePanel('arrivals_menu')" aria-label="Close arrivals" title="Close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+                <div class="panel_title">Arrivals</div>
+                <h1 id="arrivals_header">IRFD arr</h1>
+                <div id="arr_content"></div>
+            </div>
+        </header>
+
         <h2 id="atis_notification_text" style="display: none;">New ATIS!</h2>
-        <h2 id="flightplan_error_text" style="display: none;">No flighplan found!</h2>
+        <h2 id="flightplan_error_text" style="display: none;">No flightplan found!</h2>
 
         <div id="controllers">
             <p id="CTR">CTR: offline</p>
@@ -160,69 +279,63 @@
         </div>
 
         <div id="zoomable">
-        <div id="main">
-
-            <div id="map">
-                <img src="other/map_new.svg" alt="" id="background" draggable="false">
-                <img src="charts/ITKO.svg" alt=""id="ITKO" draggable="false">
-                <img src="charts/ILAR.svg" alt="" id="ILAR" draggable="false">
-                <img src="charts/IRFD.svg" alt="" id="IRFD" draggable="false">
-                <img src="charts/IPPH.svg" alt="" id="IPPH" width="1587px" height="2245px" draggable="false">
-                <img src="charts/IKFL.svg" alt="" id="IKFL" draggable="false">
-
+            <div id="main">
+                <div id="map">
+                    <img src="other/map_old.svg" alt="" id="background" draggable="false">
+                    <img src="charts/ITKO.svg?v=2" alt="" id="ITKO" draggable="false">
+                    <img src="charts/ILAR.svg?v=2" alt="" id="ILAR" draggable="false">
+                    <img src="charts/IRFD.svg?v=2" alt="" id="IRFD" draggable="false">
+                    <img src="charts/IPPH.svg?v=2" alt="" id="IPPH" width="1587px" height="2245px" draggable="false">
+                    <img src="charts/IKFL.svg?v=2" alt="" id="IKFL" draggable="false">
+                </div>
+                <div id="planes"></div>
             </div>
-
-        <div id="planes">
-
         </div>
-            <!--<object
-            data="other/runway_warning.svg"
-            id="runway_warning"
-        ></object>
-        </div> -->
-        <!--<div id="approaches">
-            <svg height="13500px" width="13500px">
-                <polygon points="-174,2199 368,2025 331,1966 -174,2200" style="fill: red;"/>
-            </svg>
-        </div>-->
-    </div>
 
-    </div>
-    <footer style="position: absolute; left: 0;" id="footer">
-        <a href="https://github.com/DRKocourek/24ground">Github</a> | 
-        <a href="https://discord.gg/UDffxdEfBZ">Discord</a> | 
-        <a href="https://24ground.drkocourek.stream/cookie_policy">Cookie policy</a> | 
-        <a href="https://status.drkocourek.stream/">Status</a> | 
-        <p style="display: inline;">v0.4 open beta</p>
-    </footer>
-    <div id="cookie_Banner" style="display:none;">
-        <h3>Just a heads up!</h3>
-        <p>24ground uses cookies for storing your preferences, your IFR clearance format and (possibly) authentication. All of that data (except for authentication) never leaves your device!</p>
-        <a href="https://24ground.drkocourek.stream/cookie_policy">Cookie Policy</a>
-        <button onclick="closeBanner()">Close</button>
-        <button onclick="dontShow()">Don't show again</button>
-    </div>
-        
-        <script src="scripts/fetchServer.js"></script>
-        <script src="scripts/bannerManager.js"></script>
-        <script src="scripts/aircraftSelector.js"></script>
-        <script src="scripts/atisHandler.js"></script>
-        <script src="scripts/arrivalHandler.js"></script>
-        <script src="scripts/handleGeneral.js"></script>
-        <script src="scripts/acftIcon.js"></script>
-        <script src="scripts/handleZoom.js"></script>
-        <script src="scripts/positionAcft.js"></script>
-        <script src="scripts/handlePanning.js"></script>
-        <script src="scripts/frequencyHandler.js"></script>
-        <script src="scripts/controllerDisplay.js"></script>
-        <script src="scripts/stationSelector.js"></script>
-        <script src="scripts/runwayHandler.js"></script>
-        <script src="scripts/settingsHandler.js"></script>
-        <script src="scripts/ifrGenerator.js"></script>
-        <script src="scripts/teleportUser.js"></script>
-        <script src="scripts/bearingCalculator.js"></script>
-        <script src="scripts/detect_Runway.js"></script>
-        <script src="scripts/flightPlanViewer.js"></script>
+        <footer id="footer">
+            <a href="https://github.com/DRKocourek/24ground">Github</a>
+            <span>|</span>
+            <a href="https://discord.gg/UDffxdEfBZ">Discord</a>
+            <span>|</span>
+            <a href="https://24ground.drkocourek.stream/cookie_policy">Cookie policy</a>
+            <span>|</span>
+            <a href="https://status.drkocourek.stream/">Status</a>
+            <span>|</span>
+            <span class="footer_version">v0.5 open beta</span>
+            <span>|</span>
+            <a href="" onclick="localStorage.setItem('legacy', true); checkRedirect();">Switch to legacy UI</a>
+        </footer>
 
+        <div id="cookie_Banner" style="display:none;">
+            <h3>Just a heads up!</h3>
+            <p>24ground uses cookies for storing your preferences, your IFR clearance format and (possibly) authentication. All of that data (except for authentication) never leaves your device!</p>
+            <a href="https://24ground.drkocourek.stream/cookie_policy">Cookie Policy</a>
+            <div class="cookie_actions">
+                <button class="btn_primary" onclick="closeBanner()">Close</button>
+                <button onclick="dontShow()">Don't show again</button>
+            </div>
+        </div>
+        <script src="scripts/redirectManager.js"></script>
+        <script src="scripts/fetchServer.js?v=2"></script>
+        <script src="scripts/bannerManager.js?v=2"></script>
+        <script src="scripts/soundManager.js?v=2"></script>
+        <script src="scripts/aircraftSelector.js?v=7"></script>
+        <script src="scripts/atisHandler.js?v=2"></script>
+        <script src="scripts/arrivalHandler.js?v=2"></script>
+        <script src="scripts/handleGeneral.js?v=2"></script>
+        <script src="scripts/acftIcon.js?v=2"></script>
+        <script src="scripts/handleZoom.js?v=2"></script>
+        <script src="scripts/positionAcft.js?v=3"></script>
+        <script src="scripts/handlePanning.js?v=2"></script>
+        <script src="scripts/frequencyHandler.js?v=2"></script>
+        <script src="scripts/controllerDisplay.js?v=2"></script>
+        <script src="scripts/stationSelector.js?v=2"></script>
+        <script src="scripts/runwayHandler.js?v=2"></script>
+        <script src="scripts/settingsHandler.js?v=2"></script>
+        <script src="scripts/ifrGenerator.js?v=2"></script>
+        <script src="scripts/teleportUser.js?v=2"></script>
+        <script src="scripts/bearingCalculator.js?v=2"></script>
+        <script src="scripts/detect_Runway.js?v=2"></script>
+        <script src="scripts/flightPlanViewer.js?v=2"></script>
     </body>
 </html>

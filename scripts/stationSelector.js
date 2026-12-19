@@ -58,6 +58,7 @@ function toggleStationMenu() {
         station_menu.style.display = "none";
         selectionToggle = false;
     } else {
+        closePanel("station_menu");
         station_menu.style.display = "";
         selectionToggle = true;
     }
