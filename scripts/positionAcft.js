@@ -13,6 +13,7 @@ async function setup() {
     };
     ws.onmessage = (event) => {
       const message = JSON.parse(event.data);
+      updateMotion(message);
       positionPlanes(message);
       last_message = message;
     }
@@ -51,6 +52,152 @@ const WORLD_SIZE = 160000;
 const SCALE = MAP_SIZE / WORLD_SIZE;
 
 let previousCallsign = []
+let STUDS_PER_SEC_PER_KT = 0.5442765;
+let deadReckoningEnabled = true;
+let planeElements = new Map();
+const MAP_SCALE_X = 0.09169189771376439;
+const MAP_SCALE_Y = 0.10923732569011675;
+const MIN_PREDICT_KTS = 5;
+const MIN_GROUND_PREDICT_KTS = 2;
+const MAX_PREDICT_SEC = 5;
+const CORRECTION_MS = 1200;
+const MAX_CORRECTION_STUDS = 1500;
+const HEADING_EASE = 10;
+const motion = new Map();
+const calibrationSamples = [];
+
+function planeSpeed(plane) {
+  const gs = plane.groundSpeed ?? plane.speed;
+  return typeof gs === "number" ? gs : 0;
+}
+
+function predictedOffset(state, now) {
+  if (!deadReckoningEnabled) return { x: 0, y: 0 };
+  const elapsed = Math.min(Math.max((now - state.receivedAt) / 1000, 0), MAX_PREDICT_SEC);
+  if (state.spd <= (state.ground ? MIN_GROUND_PREDICT_KTS : MIN_PREDICT_KTS)) return { x: 0, y: 0 };
+  const dist = state.spd * STUDS_PER_SEC_PER_KT * elapsed * state.dir;
+  const hdg = state.hdg * Math.PI / 180;
+  return { x: Math.sin(hdg) * dist, y: -Math.cos(hdg) * dist };
+}
+
+function correctionFactor(state, now) {
+  const t = (now - state.corrStart) / CORRECTION_MS;
+  if (t >= 1) return 0;
+  return 1 - t;
+}
+
+function drawnOffset(state, now) {
+  const p = predictedOffset(state, now);
+  const c = correctionFactor(state, now);
+  return { x: p.x + state.corrX * c, y: p.y + state.corrY * c };
+}
+
+function shortestAngle(from, to) {
+  return ((to - from + 540) % 360) - 180;
+}
+
+function updateMotion(message) {
+  const now = performance.now();
+  const planes = message.d || {};
+  for (const planeId in planes) {
+    const plane = planes[planeId];
+    if (!plane.position) continue;
+    const prev = motion.get(planeId);
+    const state = {
+      x: plane.position.x,
+      y: plane.position.y,
+      hdg: plane.heading || 0,
+      spd: Math.abs(planeSpeed(plane)),
+      receivedAt: now,
+      corrX: 0,
+      corrY: 0,
+      corrStart: now,
+      dispHdg: plane.heading || 0,
+      ground: !!plane.isOnGround,
+      dir: 1,
+    };
+    if (prev) {
+      if (state.ground) {
+        const mx = state.x - prev.x;
+        const my = state.y - prev.y;
+        const h = state.hdg * Math.PI / 180;
+        if (Math.hypot(mx, my) > 0.5) {
+          state.dir = (mx * Math.sin(h) - my * Math.cos(h)) < 0 ? -1 : 1;
+        } else {
+          state.dir = prev.dir;
+        }
+      }
+      const off = drawnOffset(prev, now);
+      const cx = prev.x + off.x - state.x;
+      const cy = prev.y + off.y - state.y;
+      if (deadReckoningEnabled && Math.hypot(cx, cy) < MAX_CORRECTION_STUDS) {
+        state.corrX = cx;
+        state.corrY = cy;
+        state.dispHdg = prev.dispHdg;
+      }
+      recordCalibration(prev, state, plane);
+    }
+    motion.set(planeId, state);
+  }
+  for (const planeId of motion.keys()) {
+    if (!(planeId in planes)) motion.delete(planeId);
+  }
+}
+
+function recordCalibration(prev, state, plane) {
+  if (plane.isOnGround || state.spd < 60) return;
+  if (Math.abs(shortestAngle(prev.hdg, state.hdg)) > 1) return;
+  const dt = (state.receivedAt - prev.receivedAt) / 1000;
+  if (dt < 0.3 || dt > 3) return;
+  const dist = Math.hypot(state.x - prev.x, state.y - prev.y);
+  calibrationSamples.push(dist / dt / state.spd);
+  if (calibrationSamples.length > 500) calibrationSamples.shift();
+}
+
+function drCalibration(apply) {
+  if (calibrationSamples.length === 0) {
+    console.log("No calibration samples yet (needs airborne planes flying straight).");
+    return null;
+  }
+  const sorted = [...calibrationSamples].sort((a, b) => a - b);
+  const median = sorted[Math.floor(sorted.length / 2)];
+  console.log(`studs/sec per knot: median ${median.toFixed(4)} from ${sorted.length} samples (current factor ${STUDS_PER_SEC_PER_KT})`);
+  if (apply) STUDS_PER_SEC_PER_KT = median;
+  return median;
+}
+
+function setDeadReckoning(enabled) {
+  deadReckoningEnabled = !!enabled;
+}
+
+function applyMotionFrame() {
+  const now = performance.now();
+  const dt = Math.min((now - (applyMotionFrame.last || now)) / 1000, 0.1);
+  applyMotionFrame.last = now;
+  const ease = 1 - Math.exp(-dt * HEADING_EASE);
+  for (const [planeId, els] of planeElements) {
+    const state = motion.get(planeId);
+    if (!state) continue;
+    if (deadReckoningEnabled) {
+      state.dispHdg += shortestAngle(state.dispHdg, state.hdg) * ease;
+    } else {
+      state.dispHdg = state.hdg;
+    }
+    const off = drawnOffset(state, now);
+    const dx = off.x * MAP_SCALE_X;
+    const dy = off.y * MAP_SCALE_Y;
+    els.img.style.transform = `translate(${dx}px, ${dy}px) rotate(${state.dispHdg}deg)`;
+    const t = `translate(${dx}px, ${dy}px)`;
+    els.callsign.style.transform = t;
+    els.info.style.transform = t;
+  }
+}
+
+function motionLoop() {
+  applyMotionFrame();
+  requestAnimationFrame(motionLoop);
+}
+requestAnimationFrame(motionLoop);
 
 
 
@@ -97,6 +244,7 @@ function worldToMap(x, y) {
 
 function positionPlanes(message) {
   const planes = message.d;
+  planeElements = new Map();
   try {
     document.querySelector('#planes').innerHTML = '';
   } catch(err) {
@@ -233,7 +381,10 @@ function positionPlanes(message) {
     planediv.appendChild(img);
     planediv.appendChild(callsign);
     planediv.appendChild(aircraft_info);
+    planeElements.set(planeId, { img, callsign, info: aircraft_info });
   }
+  // apply the current predicted offset immediately so rebuilt planes don't flicker
+  applyMotionFrame();
   //after finished positioning aircraft align the aircraft more precisely
   //moveAcft();
 }
